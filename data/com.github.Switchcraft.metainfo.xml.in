@@ -5,7 +5,6 @@
   <developer id="com.github">
     <name>Arnis Kemlers</name>
   </developer>
-  <developer_name>Arnis Kemlers</developer_name>
   <summary>Automate light and dark theme switching</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
@@ -19,21 +18,24 @@
   <url type="contribute">https://github.com/kem-a/switchcraft/graphs/contributors</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1-Switchcraft-light.png</image>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1-Switchcraft-light.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/2-Switchcraft-light.png</image>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/2-Switchcraft-light.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/3-Switchcraft-dark.png</image>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/3-Switchcraft-dark.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/4-Switchcraft-dark.png</image>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/4-Switchcraft-dark.png</image>
     </screenshot>
   </screenshots>
   <provides>
     <binary>switchcraft</binary>
   </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
   <releases>
     <release version="@VERSION@" date="2026-11-12">
       <description>
