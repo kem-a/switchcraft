@@ -70,6 +70,12 @@ mod imp {
                 glib::g_print!("Switchcraft {}\n", VERSION);
                 return ControlFlow::Break(glib::ExitCode::SUCCESS);
             }
+            // After an update the old instance keeps running and launches
+            // would reach its old code, so take over its bus name instead
+            if other_version_running() {
+                let obj = self.obj();
+                obj.set_flags(obj.flags() | gio::ApplicationFlags::REPLACE);
+            }
             ControlFlow::Continue(())
         }
 
@@ -103,10 +109,20 @@ impl Application {
     pub fn new() -> Self {
         let obj: Self = glib::Object::builder()
             .property("application-id", APP_ID)
-            .property("flags", gio::ApplicationFlags::HANDLES_COMMAND_LINE)
+            .property(
+                "flags",
+                gio::ApplicationFlags::HANDLES_COMMAND_LINE
+                    | gio::ApplicationFlags::ALLOW_REPLACEMENT,
+            )
             .build();
 
         obj.imp().settings.set(gio::Settings::new(APP_ID)).unwrap();
+
+        // Read over D-Bus by later launches, see other_version_running
+        let version_action =
+            gio::SimpleAction::new_stateful("version", None, &VERSION.to_variant());
+        version_action.set_enabled(false);
+        obj.add_action(&version_action);
 
         store::migrate_config_files();
         store::migrate_theme_settings();
@@ -240,4 +256,33 @@ impl Application {
         }
         runner::execute_commands(theme);
     }
+}
+
+// True when the running instance reports another version. Older builds have
+// no version action and do not allow replacement, so launches are forwarded
+// to them as before.
+fn other_version_running() -> bool {
+    let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) else {
+        return false;
+    };
+    let Ok(reply) = bus.call_sync(
+        Some(APP_ID),
+        "/com/github/Switchcraft",
+        "org.gtk.Actions",
+        "Describe",
+        Some(&("version",).to_variant()),
+        Some(glib::VariantTy::new("((bgav))").unwrap()),
+        gio::DBusCallFlags::NO_AUTO_START,
+        -1,
+        gio::Cancellable::NONE,
+    ) else {
+        return false;
+    };
+    let state = reply.child_value(0).child_value(2);
+    let running = state
+        .iter()
+        .next()
+        .and_then(|v| v.as_variant())
+        .and_then(|v| v.get::<String>());
+    running.as_deref() != Some(VERSION)
 }
