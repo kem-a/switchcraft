@@ -121,6 +121,7 @@ impl PreferencesWindow {
 
         let schedule_row = adw::ComboRow::new();
         schedule_row.set_title(&gettext("Schedule"));
+        schedule_row.add_prefix(&gtk::Image::from_icon_name("daytime-sunset-symbolic"));
         schedule_row.set_model(Some(&gtk::StringList::new(&[
             &gettext("Off"),
             &gettext("Sunset to Sunrise"),
@@ -145,6 +146,7 @@ impl PreferencesWindow {
         ));
         let location_row = adw::ComboRow::new();
         location_row.set_title(&gettext("Location"));
+        location_row.add_prefix(&gtk::Image::from_icon_name("mark-location-symbolic"));
         location_row.set_model(Some(&gtk::StringList::new(&[
             &gettext("Automatic"),
             &gettext("Manual"),
@@ -164,9 +166,17 @@ impl PreferencesWindow {
             .unwrap_or_default();
         let latitude_row = self.create_coordinate_row(&gettext("Latitude"), 90.0, latitude);
         let longitude_row = self.create_coordinate_row(&gettext("Longitude"), 180.0, longitude);
+        // North-south and east-west
+        latitude_row.add_prefix(&gtk::Image::from_icon_name("object-flip-vertical-symbolic"));
+        longitude_row.add_prefix(&gtk::Image::from_icon_name(
+            "object-flip-horizontal-symbolic",
+        ));
 
         let light_row = self.create_time_row(&gettext("Light From"), "light-time");
         let dark_row = self.create_time_row(&gettext("Dark From"), "dark-time");
+        // The main window's light and dark icons
+        light_row.add_prefix(&gtk::Image::from_icon_name("weather-clear-symbolic"));
+        dark_row.add_prefix(&gtk::Image::from_icon_name("weather-clear-night-symbolic"));
         schedule_group.add(&schedule_row);
         schedule_group.add(&location_row);
         schedule_group.add(&latitude_row);
@@ -201,6 +211,7 @@ impl PreferencesWindow {
 
         let import_row = adw::ActionRow::new();
         import_row.set_title(&gettext("Import Configuration"));
+        import_row.add_prefix(&gtk::Image::from_icon_name("document-open-symbolic"));
         import_row.set_subtitle(&gettext(
             "Replace local commands and constants from a zip file.",
         ));
@@ -217,6 +228,7 @@ impl PreferencesWindow {
 
         let export_row = adw::ActionRow::new();
         export_row.set_title(&gettext("Export Configuration"));
+        export_row.add_prefix(&gtk::Image::from_icon_name("document-save-symbolic"));
         export_row.set_subtitle(&gettext("Save commands and constants into a zip file."));
         export_row.set_activatable(false);
         let export_button = gtk::Button::with_label(&gettext("Export"));
@@ -238,6 +250,7 @@ impl PreferencesWindow {
 
         let delete_row = adw::ActionRow::new();
         delete_row.set_title(&gettext("Delete All Configuration"));
+        delete_row.add_prefix(&gtk::Image::from_icon_name("user-trash-symbolic"));
         delete_row.set_subtitle(&gettext(
             "Deletes commands.json and constants.json. This cannot be undone.",
         ));
