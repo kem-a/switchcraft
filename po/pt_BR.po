@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-11-23 16:40+0200\n"
+"POT-Creation-Date: 2026-12-01 10:05+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -17,131 +17,131 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/application.rs:153
+#: src/application.rs:135
 msgid "Show version information"
 msgstr "Mostrar informações da versão"
 
-#: src/application.rs:161
+#: src/application.rs:143
 msgid "Run in background for theme monitoring"
 msgstr "Execute em segundo plano para monitoramento do tema"
 
-#: src/builtins.rs:373
+#: src/builtins.rs:377
 msgid "Color Scheme"
 msgstr "Esquema de cores"
 
-#: src/builtins.rs:374
+#: src/builtins.rs:378
 msgid "Accent Color"
 msgstr "Cor de realce"
 
-#: src/builtins.rs:375
+#: src/builtins.rs:379
 msgid "Icon Theme"
 msgstr "Tema dos ícones"
 
-#: src/builtins.rs:376
+#: src/builtins.rs:380
 msgid "GTK Theme"
 msgstr "Tema do GTK"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:381
 msgid "Cursor Theme"
 msgstr "Tema do cursor"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:382
 msgid "Shell Theme"
 msgstr "Tema do shell"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:383
 msgid "Wallpaper"
 msgstr "Papel de parede"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:384
 msgid "Night Light"
 msgstr "Luz noturna"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:385
 msgid "Global Theme"
 msgstr "Tema global"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:386
 msgid "Plasma Style"
 msgstr "Estilo do Plasma"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:387
 msgid "Kvantum Theme"
 msgstr "Tema Kvantum"
 
-#: src/builtins.rs:433
+#: src/builtins.rs:437
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "Muda para o estilo claro e entraria em loop no modo escuro"
 
-#: src/builtins.rs:436
+#: src/builtins.rs:440
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "Muda para o estilo escuro e entraria em loop no modo claro"
 
-#: src/builtins.rs:458
+#: src/builtins.rs:462
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s já está definido neste modo"
 
-#: src/builtins.rs:465
+#: src/builtins.rs:469
 msgid "This command is already in this mode"
 msgstr "Este comando já está neste modo"
 
-#: src/bundle.rs:16
+#: src/bundle.rs:17
 msgid "Destination must be a local file."
 msgstr "O destino deve ser um arquivo local."
 
-#: src/bundle.rs:21
+#: src/bundle.rs:22
 msgid "Failed to prepare destination directory."
 msgstr "Falha ao preparar o diretório de destino."
 
-#: src/bundle.rs:28
+#: src/bundle.rs:29
 msgid "Unable to overwrite existing archive."
 msgstr "Não é possível substituir o arquivo existente."
 
-#: src/bundle.rs:41
+#: src/bundle.rs:42
 #, c-format
 msgid "Failed to write archive: %s"
 msgstr "Falha ao gravar arquivo: %s"
 
-#: src/bundle.rs:97
+#: src/bundle.rs:98
 msgid "Archive must be a local file."
 msgstr "O arquivo deve ser um arquivo local."
 
-#: src/bundle.rs:103
+#: src/bundle.rs:104
 #, c-format
 msgid "Failed to unpack archive: %s"
 msgstr "Falha ao descompactar o arquivo: %s"
 
-#: src/bundle.rs:118
+#: src/bundle.rs:119
 msgid "Archive must contain commands.json and constants.json at the top level."
 msgstr ""
 "O arquivo deve conter commands.json e constants.json no nível superior."
 
-#: src/bundle.rs:130
+#: src/bundle.rs:127
 msgid "commands.json is not a JSON object."
 msgstr "commands.json não é um objeto JSON."
 
-#: src/bundle.rs:140
+#: src/bundle.rs:133
 msgid "constants.json is not a JSON object."
 msgstr "constants.json não é um objeto JSON."
 
-#: src/bundle.rs:154
+#: src/bundle.rs:146
 msgid "constants.json must only contain string values."
 msgstr "constants.json deve conter apenas valores de string."
 
-#: src/bundle.rs:164
+#: src/bundle.rs:153
 msgid "theme_settings.json is not a JSON object."
 msgstr "theme_settings.json não é um objeto JSON."
 
-#: src/bundle.rs:181
+#: src/bundle.rs:170
 msgid "Failed to remove commands.json."
 msgstr "Falha ao remover commands.json."
 
-#: src/bundle.rs:186
+#: src/bundle.rs:175
 msgid "Failed to remove constants.json."
 msgstr "Falha ao remover constants.json."
 
-#: src/bundle.rs:191
+#: src/bundle.rs:180
 msgid "Failed to remove theme_settings.json."
 msgstr "Falha ao remover o theme_settings.json."
 
@@ -225,11 +225,11 @@ msgstr "Selecionar papel de parede"
 msgid "Constants"
 msgstr "Constantes"
 
-#: src/constants_window.rs:66 src/constants_window.rs:224
+#: src/constants_window.rs:68 src/constants_window.rs:226
 msgid "Add Constant"
 msgstr "Adicionar constante"
 
-#: src/constants_window.rs:84
+#: src/constants_window.rs:86
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
@@ -238,39 +238,39 @@ msgstr ""
 "Defina constantes para usar em seus comandos. Referencie-os com $NAME ou $"
 "{NAME}."
 
-#: src/constants_window.rs:104
+#: src/constants_window.rs:106
 msgid "No Constants"
 msgstr "Sem constantes"
 
-#: src/constants_window.rs:105
+#: src/constants_window.rs:107
 msgid "Click the '+' button to define a constant."
 msgstr "Clique no botão '+' para definir uma constante."
 
-#: src/constants_window.rs:181
+#: src/constants_window.rs:183
 msgid "Edit constant"
 msgstr "Editar constante"
 
-#: src/constants_window.rs:193
+#: src/constants_window.rs:195
 msgid "Remove constant"
 msgstr "Remover constante"
 
-#: src/constants_window.rs:222
+#: src/constants_window.rs:224
 msgid "Edit Constant"
 msgstr "Editar constante"
 
-#: src/constants_window.rs:229
+#: src/constants_window.rs:231
 msgid "Define a constant name and value."
 msgstr "Defina um nome e valor constante."
 
-#: src/constants_window.rs:255
+#: src/constants_window.rs:257
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "Nome da constante (por exemplo, D2DL_SCHEMA)"
 
-#: src/constants_window.rs:265
+#: src/constants_window.rs:267
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "Valor (por exemplo, org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:274
+#: src/constants_window.rs:276
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -279,23 +279,23 @@ msgstr ""
 "Use em comandos como $NAME ou ${NAME}. Os nomes usam letras, números e "
 "sublinhados."
 
-#: src/monitor.rs:188
+#: src/monitor.rs:153
 msgid "Switchcraft Monitor"
 msgstr "Monitor do Switchcraft"
 
-#: src/monitor.rs:189
+#: src/monitor.rs:154
 msgid "Monitor theme changes and run commands"
 msgstr "Monitore as alterações de tema e execute comandos"
 
-#: src/preferences.rs:54
+#: src/preferences.rs:59
 msgid "Preferences"
 msgstr "Preferências"
 
-#: src/preferences.rs:83
+#: src/preferences.rs:88
 msgid "Automatic Switching"
 msgstr "Troca Automática"
 
-#: src/preferences.rs:85
+#: src/preferences.rs:90
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -303,7 +303,7 @@ msgstr ""
 "O KDE Plasma está configurado para alternar temas globais automaticamente. "
 "Desligue isso para usar esta programação."
 
-#: src/preferences.rs:87
+#: src/preferences.rs:92
 msgid ""
 "Switch KDE's default light and dark global themes on a schedule. Needs "
 "background monitoring."
@@ -311,7 +311,7 @@ msgstr ""
 "Alterne os temas globais claros e escuros padrão do KDE de acordo com uma "
 "programação. Precisa de monitoramento em segundo plano."
 
-#: src/preferences.rs:89
+#: src/preferences.rs:94
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
@@ -319,11 +319,11 @@ msgstr ""
 "Alterne entre o estilo claro e escuro de acordo com uma programação. Precisa "
 "de monitoramento em segundo plano."
 
-#: src/preferences.rs:96
+#: src/preferences.rs:101
 msgid "Automatic Switching Is Set in KDE"
 msgstr "A troca automática está definida no KDE"
 
-#: src/preferences.rs:98
+#: src/preferences.rs:103
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
@@ -331,145 +331,165 @@ msgstr ""
 "Desative “Mudar para o modo escuro à noite” nas configurações do sistema "
 "para usar esta programação."
 
-#: src/preferences.rs:105
+#: src/preferences.rs:110
 msgid "Open Settings"
 msgstr "Abra Configurações"
 
-#: src/preferences.rs:118
+#: src/preferences.rs:123
 msgid "Schedule"
 msgstr "Programação"
 
-#: src/preferences.rs:120
+#: src/preferences.rs:126
 msgid "Off"
 msgstr "Desligado"
 
-#: src/preferences.rs:121
+#: src/preferences.rs:127
 msgid "Sunset to Sunrise"
 msgstr "Pôr do sol ao nascer do sol"
 
-#: src/preferences.rs:122
+#: src/preferences.rs:128
 msgid "Custom Times"
 msgstr "Horários personalizados"
 
-#: src/preferences.rs:141
+#: src/preferences.rs:148
+msgid "Location"
+msgstr "Local"
+
+#: src/preferences.rs:151
+msgid "Automatic"
+msgstr "Automático"
+
+#: src/preferences.rs:152
+msgid "Manual"
+msgstr "Manual"
+
+#: src/preferences.rs:167
+msgid "Latitude"
+msgstr "Latitude"
+
+#: src/preferences.rs:168
+msgid "Longitude"
+msgstr "Longitude"
+
+#: src/preferences.rs:175
 msgid "Light From"
 msgstr "Claro a partir de"
 
-#: src/preferences.rs:142
+#: src/preferences.rs:176
 msgid "Dark From"
 msgstr "Escuro a partir de"
 
-#: src/preferences.rs:161
+#: src/preferences.rs:206
 msgid "Configuration"
 msgstr "Configuração"
 
-#: src/preferences.rs:163
+#: src/preferences.rs:208
 msgid "Import or export commands and constants together as a zip archive."
 msgstr "Importe ou exporte comandos e constantes juntos como um arquivo zip."
 
-#: src/preferences.rs:168 src/preferences.rs:341
+#: src/preferences.rs:213 src/preferences.rs:436
 msgid "Import Configuration"
 msgstr "Importar configuração"
 
-#: src/preferences.rs:170
+#: src/preferences.rs:216
 msgid "Replace local commands and constants from a zip file."
 msgstr "Substitua comandos e constantes locais de um arquivo zip."
 
-#: src/preferences.rs:173
+#: src/preferences.rs:219
 msgid "Import"
 msgstr "Importar"
 
-#: src/preferences.rs:184 src/preferences.rs:376
+#: src/preferences.rs:230 src/preferences.rs:471
 msgid "Export Configuration"
 msgstr "Exportar configuração"
 
-#: src/preferences.rs:185
+#: src/preferences.rs:232
 msgid "Save commands and constants into a zip file."
 msgstr "Salve comandos e constantes em um arquivo zip."
 
-#: src/preferences.rs:187
+#: src/preferences.rs:234
 msgid "Export"
 msgstr "Exportar"
 
-#: src/preferences.rs:198
+#: src/preferences.rs:245
 msgid "Danger Zone"
 msgstr "Zona de perigo"
 
-#: src/preferences.rs:200
+#: src/preferences.rs:247
 msgid "Remove all saved commands and constants from this device."
 msgstr "Remova todos os comandos e constantes salvos deste dispositivo."
 
-#: src/preferences.rs:205
+#: src/preferences.rs:252
 msgid "Delete All Configuration"
 msgstr "Excluir todas as configurações"
 
-#: src/preferences.rs:207
+#: src/preferences.rs:255
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr "Exclui commands.json e constants.json. Isto não pode ser desfeito."
 
-#: src/preferences.rs:243
+#: src/preferences.rs:338
 msgid "Location unknown"
 msgstr "Local desconhecido"
 
-#: src/preferences.rs:249
+#: src/preferences.rs:344
 msgid "The sun stays down today"
 msgstr "O sol não nasce hoje"
 
-#: src/preferences.rs:252
+#: src/preferences.rs:347
 msgid "The sun stays up today"
 msgstr "O sol não se põe hoje"
 
-#: src/preferences.rs:258
+#: src/preferences.rs:353
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "Nascer do sol %s, pôr do sol %s"
 
-#: src/preferences.rs:265
+#: src/preferences.rs:360
 msgid "Could not open System Settings"
 msgstr "Não foi possível abrir as configurações do sistema"
 
-#: src/preferences.rs:274
+#: src/preferences.rs:369
 msgid "Hour"
 msgstr "Hora"
 
-#: src/preferences.rs:275
+#: src/preferences.rs:370
 msgid "Minute"
 msgstr "Minuto"
 
-#: src/preferences.rs:358
+#: src/preferences.rs:453
 msgid "Configuration imported"
 msgstr "Configuração importada"
 
-#: src/preferences.rs:368
+#: src/preferences.rs:463
 #, c-format
 msgid "Import failed: %s"
 msgstr "Falha na importação: %s"
 
-#: src/preferences.rs:393
+#: src/preferences.rs:488
 msgid "Configuration exported"
 msgstr "Configuração exportada"
 
-#: src/preferences.rs:403
+#: src/preferences.rs:498
 #, c-format
 msgid "Export failed: %s"
 msgstr "Falha na exportação: %s"
 
-#: src/preferences.rs:411
+#: src/preferences.rs:506
 msgid "Delete all configuration?"
 msgstr "Excluir todas as configurações?"
 
-#: src/preferences.rs:413
+#: src/preferences.rs:508
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr ""
 "Isso removerá todos os comandos e constantes. Esta ação não pode ser "
 "desfeita."
 
-#: src/preferences.rs:442
+#: src/preferences.rs:537
 msgid "Configuration deleted"
 msgstr "Configuração excluída"
 
-#: src/preferences.rs:447
+#: src/preferences.rs:542
 #, c-format
 msgid "Delete failed: %s"
 msgstr "Falha na exclusão: %s"
@@ -644,20 +664,45 @@ msgstr ""
 "fora do intervalo significam que nenhum é conhecido e o fuso horário do "
 "sistema fornece a localização."
 
+#: data/com.github.Switchcraft.gschema.xml:42
+msgid "Location source"
+msgstr "Origem do local"
+
+#: data/com.github.Switchcraft.gschema.xml:43
+msgid ""
+"Where the location for sunrise and sunset comes from: GeoClue, else the "
+"system time zone (auto), or manual-coordinates (manual)."
+msgstr ""
+"De onde vem o local usado para o nascer e o pôr do sol: do GeoClue, senão do "
+"fuso horário do sistema (auto), ou de manual-coordinates (manual)."
+
+#: data/com.github.Switchcraft.gschema.xml:47
+msgid "Manual location"
+msgstr "Local manual"
+
+#: data/com.github.Switchcraft.gschema.xml:48
+msgid ""
+"Latitude and longitude entered by the user, used when location-mode is "
+"manual. Out of range values mean none is set, and the system time zone gives "
+"the location."
+msgstr ""
+"Latitude e longitude inseridas pelo usuário, usadas quando location-mode é "
+"manual. Valores fora do intervalo significam que nenhum foi definido, e o "
+"fuso horário do sistema fornece o local."
+
 #: data/com.github.Switchcraft.metainfo.xml.in:4
 msgid "Switchcraft"
 msgstr "Switchcraft"
 
 #: data/com.github.Switchcraft.metainfo.xml.in:6
-#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Arnis Kemlers"
 msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:9
+#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Automate light and dark theme switching"
 msgstr "Automatize a alternância entre tema claro e escuro"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
+#: data/com.github.Switchcraft.metainfo.xml.in:12
 msgid ""
 "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
 "every switch it runs your shell commands and applies per-theme settings such "
@@ -669,7 +714,7 @@ msgstr ""
 "por tema, como o papel de parede e os temas de ícones, GTK e Kvantum. Assim, "
 "os aplicativos que não seguem o estilo do sistema permanecem sincronizados."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:14
+#: data/com.github.Switchcraft.metainfo.xml.in:13
 msgid ""
 "It can also switch the style for you at sunset and sunrise or at custom "
 "times."
@@ -677,7 +722,7 @@ msgstr ""
 "Ele também pode alternar o estilo para você ao pôr do sol e ao nascer do sol "
 "ou em horários personalizados."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:41
+#: data/com.github.Switchcraft.metainfo.xml.in:43
 msgid ""
 "Built-in commands: pick a setting and a value from a list instead of typing "
 "a command"
@@ -685,17 +730,17 @@ msgstr ""
 "Comandos integrados: escolha uma configuração e um valor em uma lista em vez "
 "de digitar um comando"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:42
+#: data/com.github.Switchcraft.metainfo.xml.in:44
 msgid "KDE Plasma and Kvantum support"
 msgstr "Suporte ao KDE Plasma e ao Kvantum"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
+#: data/com.github.Switchcraft.metainfo.xml.in:45
 msgid "Automatic switching at sunset and sunrise or at custom times"
 msgstr ""
 "Alternância automática ao pôr do sol e ao nascer do sol ou em horários "
 "personalizados"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
+#: data/com.github.Switchcraft.metainfo.xml.in:46
 msgid ""
 "Redesigned command list with drag-and-drop reordering, command testing and "
 "undo"
@@ -703,7 +748,7 @@ msgstr ""
 "Lista de comandos redesenhada com reordenação por arrastar e soltar, teste "
 "de comandos e desfazer"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
+#: data/com.github.Switchcraft.metainfo.xml.in:47
 msgid "Translated into 22 languages"
 msgstr "Traduzido para 22 idiomas"
 

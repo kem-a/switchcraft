@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-11-23 16:40+0200\n"
+"POT-Creation-Date: 2026-12-01 10:05+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -16,130 +16,130 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/application.rs:153
+#: src/application.rs:135
 msgid "Show version information"
 msgstr "显示版本信息"
 
-#: src/application.rs:161
+#: src/application.rs:143
 msgid "Run in background for theme monitoring"
 msgstr "在后台运行以进行主题监控"
 
-#: src/builtins.rs:373
+#: src/builtins.rs:377
 msgid "Color Scheme"
 msgstr "配色方案"
 
-#: src/builtins.rs:374
+#: src/builtins.rs:378
 msgid "Accent Color"
 msgstr "强调色"
 
-#: src/builtins.rs:375
+#: src/builtins.rs:379
 msgid "Icon Theme"
 msgstr "图标主题"
 
-#: src/builtins.rs:376
+#: src/builtins.rs:380
 msgid "GTK Theme"
 msgstr "GTK 主题"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:381
 msgid "Cursor Theme"
 msgstr "光标主题"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:382
 msgid "Shell Theme"
 msgstr "Shell 主题"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:383
 msgid "Wallpaper"
 msgstr "壁纸"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:384
 msgid "Night Light"
 msgstr "夜间颜色"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:385
 msgid "Global Theme"
 msgstr "全局主题"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:386
 msgid "Plasma Style"
 msgstr "Plasma 外观样式"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:387
 msgid "Kvantum Theme"
 msgstr "Kvantum 主题"
 
-#: src/builtins.rs:433
+#: src/builtins.rs:437
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "切换到浅色样式并在深色模式下循环"
 
-#: src/builtins.rs:436
+#: src/builtins.rs:440
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "切换到深色风格并在浅色模式下循环"
 
-#: src/builtins.rs:458
+#: src/builtins.rs:462
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s 已设置为该模式"
 
-#: src/builtins.rs:465
+#: src/builtins.rs:469
 msgid "This command is already in this mode"
 msgstr "该命令已经处于该模式"
 
-#: src/bundle.rs:16
+#: src/bundle.rs:17
 msgid "Destination must be a local file."
 msgstr "目标必须是本地文件。"
 
-#: src/bundle.rs:21
+#: src/bundle.rs:22
 msgid "Failed to prepare destination directory."
 msgstr "无法准备目标目录。"
 
-#: src/bundle.rs:28
+#: src/bundle.rs:29
 msgid "Unable to overwrite existing archive."
 msgstr "无法覆盖现有存档。"
 
-#: src/bundle.rs:41
+#: src/bundle.rs:42
 #, c-format
 msgid "Failed to write archive: %s"
 msgstr "无法写入存档：%s"
 
-#: src/bundle.rs:97
+#: src/bundle.rs:98
 msgid "Archive must be a local file."
 msgstr "存档必须是本地文件。"
 
-#: src/bundle.rs:103
+#: src/bundle.rs:104
 #, c-format
 msgid "Failed to unpack archive: %s"
 msgstr "无法解压缩存档：%s"
 
-#: src/bundle.rs:118
+#: src/bundle.rs:119
 msgid "Archive must contain commands.json and constants.json at the top level."
 msgstr "存档必须在顶层包含 commands.json 和 constants.json。"
 
-#: src/bundle.rs:130
+#: src/bundle.rs:127
 msgid "commands.json is not a JSON object."
 msgstr "commands.json 不是 JSON 对象。"
 
-#: src/bundle.rs:140
+#: src/bundle.rs:133
 msgid "constants.json is not a JSON object."
 msgstr "constants.json 不是 JSON 对象。"
 
-#: src/bundle.rs:154
+#: src/bundle.rs:146
 msgid "constants.json must only contain string values."
 msgstr "constants.json 必须仅包含字符串值。"
 
-#: src/bundle.rs:164
+#: src/bundle.rs:153
 msgid "theme_settings.json is not a JSON object."
 msgstr "theme_settings.json 不是 JSON 对象。"
 
-#: src/bundle.rs:181
+#: src/bundle.rs:170
 msgid "Failed to remove commands.json."
 msgstr "无法删除 commands.json。"
 
-#: src/bundle.rs:186
+#: src/bundle.rs:175
 msgid "Failed to remove constants.json."
 msgstr "无法删除 constants.json。"
 
-#: src/bundle.rs:191
+#: src/bundle.rs:180
 msgid "Failed to remove theme_settings.json."
 msgstr "无法删除 theme_settings.json。"
 
@@ -223,237 +223,257 @@ msgstr "选择壁纸"
 msgid "Constants"
 msgstr "常数"
 
-#: src/constants_window.rs:66 src/constants_window.rs:224
+#: src/constants_window.rs:68 src/constants_window.rs:226
 msgid "Add Constant"
 msgstr "添加常量"
 
-#: src/constants_window.rs:84
+#: src/constants_window.rs:86
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
 "{NAME}."
 msgstr "定义要在命令中使用的常量。使用 $NAME 或 ${NAME} 引用它们。"
 
-#: src/constants_window.rs:104
+#: src/constants_window.rs:106
 msgid "No Constants"
 msgstr "无常量"
 
-#: src/constants_window.rs:105
+#: src/constants_window.rs:107
 msgid "Click the '+' button to define a constant."
 msgstr "单击 '+' 按钮定义常量。"
 
-#: src/constants_window.rs:181
+#: src/constants_window.rs:183
 msgid "Edit constant"
 msgstr "编辑常数"
 
-#: src/constants_window.rs:193
+#: src/constants_window.rs:195
 msgid "Remove constant"
 msgstr "删除常数"
 
-#: src/constants_window.rs:222
+#: src/constants_window.rs:224
 msgid "Edit Constant"
 msgstr "编辑常量"
 
-#: src/constants_window.rs:229
+#: src/constants_window.rs:231
 msgid "Define a constant name and value."
 msgstr "定义常量名称和值。"
 
-#: src/constants_window.rs:255
+#: src/constants_window.rs:257
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "常量名称（例如 D2DL_SCHEMA）"
 
-#: src/constants_window.rs:265
+#: src/constants_window.rs:267
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "值（例如 org.gnome.shell.extensions.dash2dock-lite）"
 
-#: src/constants_window.rs:274
+#: src/constants_window.rs:276
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
 "underscores."
 msgstr "在命令中使用 $NAME 或 ${NAME}。名称使用字母、数字和下划线。"
 
-#: src/monitor.rs:188
+#: src/monitor.rs:153
 msgid "Switchcraft Monitor"
 msgstr "Switchcraft 监视器"
 
-#: src/monitor.rs:189
+#: src/monitor.rs:154
 msgid "Monitor theme changes and run commands"
 msgstr "监控主题更改并运行命令"
 
-#: src/preferences.rs:54
+#: src/preferences.rs:59
 msgid "Preferences"
 msgstr "首选项"
 
-#: src/preferences.rs:83
+#: src/preferences.rs:88
 msgid "Automatic Switching"
 msgstr "自动切换"
 
-#: src/preferences.rs:85
+#: src/preferences.rs:90
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
 msgstr "KDE Plasma 设置为自动切换全局主题。关闭它以使用此时间表。"
 
-#: src/preferences.rs:87
+#: src/preferences.rs:92
 msgid ""
 "Switch KDE's default light and dark global themes on a schedule. Needs "
 "background monitoring."
 msgstr "按计划切换 KDE 的默认浅色和深色全局主题。需要后台监控。"
 
-#: src/preferences.rs:89
+#: src/preferences.rs:94
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
 msgstr "按计划在浅色和深色风格之间切换。需要后台监控。"
 
-#: src/preferences.rs:96
+#: src/preferences.rs:101
 msgid "Automatic Switching Is Set in KDE"
 msgstr "自动切换已在 KDE 中设置"
 
-#: src/preferences.rs:98
+#: src/preferences.rs:103
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
 msgstr "在系统设置中关闭“夜间切换到深色模式”即可使用此计划。"
 
-#: src/preferences.rs:105
+#: src/preferences.rs:110
 msgid "Open Settings"
 msgstr "打开设置"
 
-#: src/preferences.rs:118
+#: src/preferences.rs:123
 msgid "Schedule"
 msgstr "计划"
 
-#: src/preferences.rs:120
+#: src/preferences.rs:126
 msgid "Off"
 msgstr "关"
 
-#: src/preferences.rs:121
+#: src/preferences.rs:127
 msgid "Sunset to Sunrise"
 msgstr "日落到日出"
 
-#: src/preferences.rs:122
+#: src/preferences.rs:128
 msgid "Custom Times"
 msgstr "自定义时间"
 
-#: src/preferences.rs:141
+#: src/preferences.rs:148
+msgid "Location"
+msgstr "地点"
+
+#: src/preferences.rs:151
+msgid "Automatic"
+msgstr "自动"
+
+#: src/preferences.rs:152
+msgid "Manual"
+msgstr "手动"
+
+#: src/preferences.rs:167
+msgid "Latitude"
+msgstr "纬度"
+
+#: src/preferences.rs:168
+msgid "Longitude"
+msgstr "经度"
+
+#: src/preferences.rs:175
 msgid "Light From"
 msgstr "亮色开始"
 
-#: src/preferences.rs:142
+#: src/preferences.rs:176
 msgid "Dark From"
 msgstr "暗色开始"
 
-#: src/preferences.rs:161
+#: src/preferences.rs:206
 msgid "Configuration"
 msgstr "配置"
 
-#: src/preferences.rs:163
+#: src/preferences.rs:208
 msgid "Import or export commands and constants together as a zip archive."
 msgstr "将命令和常量作为 zip 存档一起导入或导出。"
 
-#: src/preferences.rs:168 src/preferences.rs:341
+#: src/preferences.rs:213 src/preferences.rs:436
 msgid "Import Configuration"
 msgstr "导入配置"
 
-#: src/preferences.rs:170
+#: src/preferences.rs:216
 msgid "Replace local commands and constants from a zip file."
 msgstr "替换 zip 文件中的本地命令和常量。"
 
-#: src/preferences.rs:173
+#: src/preferences.rs:219
 msgid "Import"
 msgstr "导入"
 
-#: src/preferences.rs:184 src/preferences.rs:376
+#: src/preferences.rs:230 src/preferences.rs:471
 msgid "Export Configuration"
 msgstr "导出配置"
 
-#: src/preferences.rs:185
+#: src/preferences.rs:232
 msgid "Save commands and constants into a zip file."
 msgstr "将命令和常量保存到 zip 文件中。"
 
-#: src/preferences.rs:187
+#: src/preferences.rs:234
 msgid "Export"
 msgstr "导出"
 
-#: src/preferences.rs:198
+#: src/preferences.rs:245
 msgid "Danger Zone"
 msgstr "危险区"
 
-#: src/preferences.rs:200
+#: src/preferences.rs:247
 msgid "Remove all saved commands and constants from this device."
 msgstr "从此设备中删除所有已保存的命令和常量。"
 
-#: src/preferences.rs:205
+#: src/preferences.rs:252
 msgid "Delete All Configuration"
 msgstr "删除所有配置"
 
-#: src/preferences.rs:207
+#: src/preferences.rs:255
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr "删除 commands.json 和 constants.json。此操作无法撤消。"
 
-#: src/preferences.rs:243
+#: src/preferences.rs:338
 msgid "Location unknown"
 msgstr "地点未知"
 
-#: src/preferences.rs:249
+#: src/preferences.rs:344
 msgid "The sun stays down today"
 msgstr "今天太阳不会升起"
 
-#: src/preferences.rs:252
+#: src/preferences.rs:347
 msgid "The sun stays up today"
 msgstr "今天太阳不会落下"
 
-#: src/preferences.rs:258
+#: src/preferences.rs:353
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "日出 %s，日落 %s"
 
-#: src/preferences.rs:265
+#: src/preferences.rs:360
 msgid "Could not open System Settings"
 msgstr "无法打开系统设置"
 
-#: src/preferences.rs:274
+#: src/preferences.rs:369
 msgid "Hour"
 msgstr "小时"
 
-#: src/preferences.rs:275
+#: src/preferences.rs:370
 msgid "Minute"
 msgstr "分钟"
 
-#: src/preferences.rs:358
+#: src/preferences.rs:453
 msgid "Configuration imported"
 msgstr "配置已导入"
 
-#: src/preferences.rs:368
+#: src/preferences.rs:463
 #, c-format
 msgid "Import failed: %s"
 msgstr "导入失败：%s"
 
-#: src/preferences.rs:393
+#: src/preferences.rs:488
 msgid "Configuration exported"
 msgstr "配置已导出"
 
-#: src/preferences.rs:403
+#: src/preferences.rs:498
 #, c-format
 msgid "Export failed: %s"
 msgstr "导出失败：%s"
 
-#: src/preferences.rs:411
+#: src/preferences.rs:506
 msgid "Delete all configuration?"
 msgstr "删除所有配置？"
 
-#: src/preferences.rs:413
+#: src/preferences.rs:508
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr "这将删除每个命令和常量。此操作无法撤消。"
 
-#: src/preferences.rs:442
+#: src/preferences.rs:537
 msgid "Configuration deleted"
 msgstr "配置已删除"
 
-#: src/preferences.rs:447
+#: src/preferences.rs:542
 #, c-format
 msgid "Delete failed: %s"
 msgstr "删除失败：%s"
@@ -619,20 +639,44 @@ msgstr ""
 "来自 GeoClue 的纬度和经度，用于日出和日落。超出范围的值意味着未知，系统时区给"
 "出了位置。"
 
+#: data/com.github.Switchcraft.gschema.xml:42
+msgid "Location source"
+msgstr "地点来源"
+
+#: data/com.github.Switchcraft.gschema.xml:43
+msgid ""
+"Where the location for sunrise and sunset comes from: GeoClue, else the "
+"system time zone (auto), or manual-coordinates (manual)."
+msgstr ""
+"日出和日落所用地点的来源：GeoClue，否则为系统时区（auto），或 manual-"
+"coordinates（manual）。"
+
+#: data/com.github.Switchcraft.gschema.xml:47
+msgid "Manual location"
+msgstr "手动地点"
+
+#: data/com.github.Switchcraft.gschema.xml:48
+msgid ""
+"Latitude and longitude entered by the user, used when location-mode is "
+"manual. Out of range values mean none is set, and the system time zone gives "
+"the location."
+msgstr ""
+"用户输入的纬度和经度，在 location-mode 为 manual 时使用。超出范围的值表示未设"
+"置，此时由系统时区确定地点。"
+
 #: data/com.github.Switchcraft.metainfo.xml.in:4
 msgid "Switchcraft"
 msgstr "Switchcraft"
 
 #: data/com.github.Switchcraft.metainfo.xml.in:6
-#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Arnis Kemlers"
 msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:9
+#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Automate light and dark theme switching"
 msgstr "自动切换浅色和深色主题"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
+#: data/com.github.Switchcraft.metainfo.xml.in:12
 msgid ""
 "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
 "every switch it runs your shell commands and applies per-theme settings such "
@@ -643,33 +687,33 @@ msgstr ""
 "行您的 shell 命令，并应用各主题对应的设置，例如壁纸以及图标、GTK 和 Kvantum "
 "主题。这样，不遵循系统风格的应用程序也能保持同步。"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:14
+#: data/com.github.Switchcraft.metainfo.xml.in:13
 msgid ""
 "It can also switch the style for you at sunset and sunrise or at custom "
 "times."
 msgstr "它还可以在日落和日出时或在自定义时间为您切换风格。"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:41
+#: data/com.github.Switchcraft.metainfo.xml.in:43
 msgid ""
 "Built-in commands: pick a setting and a value from a list instead of typing "
 "a command"
 msgstr "内置命令：从列表中选择设置和值，无需输入命令"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:42
+#: data/com.github.Switchcraft.metainfo.xml.in:44
 msgid "KDE Plasma and Kvantum support"
 msgstr "支持 KDE Plasma 和 Kvantum"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
+#: data/com.github.Switchcraft.metainfo.xml.in:45
 msgid "Automatic switching at sunset and sunrise or at custom times"
 msgstr "在日落和日出时或在自定义时间自动切换"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
+#: data/com.github.Switchcraft.metainfo.xml.in:46
 msgid ""
 "Redesigned command list with drag-and-drop reordering, command testing and "
 "undo"
 msgstr "重新设计的命令列表，支持拖放排序、命令测试和撤销"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
+#: data/com.github.Switchcraft.metainfo.xml.in:47
 msgid "Translated into 22 languages"
 msgstr "已翻译成 22 种语言"
 

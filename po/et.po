@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-11-23 16:40+0200\n"
+"POT-Creation-Date: 2026-12-01 10:05+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -17,130 +17,130 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/application.rs:153
+#: src/application.rs:135
 msgid "Show version information"
 msgstr "Kuva versiooniteave"
 
-#: src/application.rs:161
+#: src/application.rs:143
 msgid "Run in background for theme monitoring"
 msgstr "Käivitage teema jälgimiseks taustal"
 
-#: src/builtins.rs:373
+#: src/builtins.rs:377
 msgid "Color Scheme"
 msgstr "Värviskeem"
 
-#: src/builtins.rs:374
+#: src/builtins.rs:378
 msgid "Accent Color"
 msgstr "Aktsentvärv"
 
-#: src/builtins.rs:375
+#: src/builtins.rs:379
 msgid "Icon Theme"
 msgstr "Ikoonide teema"
 
-#: src/builtins.rs:376
+#: src/builtins.rs:380
 msgid "GTK Theme"
 msgstr "GTK teema"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:381
 msgid "Cursor Theme"
 msgstr "Kursori teema"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:382
 msgid "Shell Theme"
 msgstr "Shelli teema"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:383
 msgid "Wallpaper"
 msgstr "Töölaua taust"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:384
 msgid "Night Light"
 msgstr "Öine valgus"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:385
 msgid "Global Theme"
 msgstr "Globaalne teema"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:386
 msgid "Plasma Style"
 msgstr "Plasma stiil"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:387
 msgid "Kvantum Theme"
 msgstr "Kvantum teema"
 
-#: src/builtins.rs:433
+#: src/builtins.rs:437
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "Lülitub heledale stiilile ja tekitaks silmuse tumedas režiimis"
 
-#: src/builtins.rs:436
+#: src/builtins.rs:440
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "Lülitub tumedale stiilile ja tekitaks silmuse heledas režiimis"
 
-#: src/builtins.rs:458
+#: src/builtins.rs:462
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s on selles režiimis juba seadistatud"
 
-#: src/builtins.rs:465
+#: src/builtins.rs:469
 msgid "This command is already in this mode"
 msgstr "See käsk on juba selles režiimis"
 
-#: src/bundle.rs:16
+#: src/bundle.rs:17
 msgid "Destination must be a local file."
 msgstr "Sihtkoht peab olema kohalik fail."
 
-#: src/bundle.rs:21
+#: src/bundle.rs:22
 msgid "Failed to prepare destination directory."
 msgstr "Sihtkataloogi ettevalmistamine ebaõnnestus."
 
-#: src/bundle.rs:28
+#: src/bundle.rs:29
 msgid "Unable to overwrite existing archive."
 msgstr "Olemasolevat arhiivi ei saa üle kirjutada."
 
-#: src/bundle.rs:41
+#: src/bundle.rs:42
 #, c-format
 msgid "Failed to write archive: %s"
 msgstr "Arhiivi kirjutamine ebaõnnestus: %s"
 
-#: src/bundle.rs:97
+#: src/bundle.rs:98
 msgid "Archive must be a local file."
 msgstr "Arhiiv peab olema kohalik fail."
 
-#: src/bundle.rs:103
+#: src/bundle.rs:104
 #, c-format
 msgid "Failed to unpack archive: %s"
 msgstr "Arhiivi lahti pakkimine ebaõnnestus: %s"
 
-#: src/bundle.rs:118
+#: src/bundle.rs:119
 msgid "Archive must contain commands.json and constants.json at the top level."
 msgstr "Arhiiv peab sisaldama commands.json ja constants.json ülatasemel."
 
-#: src/bundle.rs:130
+#: src/bundle.rs:127
 msgid "commands.json is not a JSON object."
 msgstr "commands.json ei ole JSON-objekt."
 
-#: src/bundle.rs:140
+#: src/bundle.rs:133
 msgid "constants.json is not a JSON object."
 msgstr "constants.json ei ole JSON-objekt."
 
-#: src/bundle.rs:154
+#: src/bundle.rs:146
 msgid "constants.json must only contain string values."
 msgstr "constants.json peab sisaldama ainult stringiväärtusi."
 
-#: src/bundle.rs:164
+#: src/bundle.rs:153
 msgid "theme_settings.json is not a JSON object."
 msgstr "theme_settings.json ei ole JSON-objekt."
 
-#: src/bundle.rs:181
+#: src/bundle.rs:170
 msgid "Failed to remove commands.json."
 msgstr "commands.json eemaldamine ebaõnnestus."
 
-#: src/bundle.rs:186
+#: src/bundle.rs:175
 msgid "Failed to remove constants.json."
 msgstr "constants.json eemaldamine ebaõnnestus."
 
-#: src/bundle.rs:191
+#: src/bundle.rs:180
 msgid "Failed to remove theme_settings.json."
 msgstr "theme_settings.json eemaldamine ebaõnnestus."
 
@@ -224,11 +224,11 @@ msgstr "Vali taustapilt"
 msgid "Constants"
 msgstr "Konstandid"
 
-#: src/constants_window.rs:66 src/constants_window.rs:224
+#: src/constants_window.rs:68 src/constants_window.rs:226
 msgid "Add Constant"
 msgstr "Lisa konstant"
 
-#: src/constants_window.rs:84
+#: src/constants_window.rs:86
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
@@ -237,39 +237,39 @@ msgstr ""
 "Määrake oma käskudes kasutatavad konstandid. Viidake neile $NAME või ${NAME} "
 "abil."
 
-#: src/constants_window.rs:104
+#: src/constants_window.rs:106
 msgid "No Constants"
 msgstr "Konstandid puuduvad"
 
-#: src/constants_window.rs:105
+#: src/constants_window.rs:107
 msgid "Click the '+' button to define a constant."
 msgstr "Konstandi määramiseks klõpsake nuppu '+'."
 
-#: src/constants_window.rs:181
+#: src/constants_window.rs:183
 msgid "Edit constant"
 msgstr "Redigeeri konstanti"
 
-#: src/constants_window.rs:193
+#: src/constants_window.rs:195
 msgid "Remove constant"
 msgstr "Eemalda konstant"
 
-#: src/constants_window.rs:222
+#: src/constants_window.rs:224
 msgid "Edit Constant"
 msgstr "Redigeeri konstanti"
 
-#: src/constants_window.rs:229
+#: src/constants_window.rs:231
 msgid "Define a constant name and value."
 msgstr "Määratlege konstantse nimi ja väärtus."
 
-#: src/constants_window.rs:255
+#: src/constants_window.rs:257
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "Konstantne nimi (nt D2DL_SCHEMA)"
 
-#: src/constants_window.rs:265
+#: src/constants_window.rs:267
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "Väärtus (nt org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:274
+#: src/constants_window.rs:276
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -278,23 +278,23 @@ msgstr ""
 "Kasutage käskudes kui $NAME või ${NAME}. Nimedes kasutatakse tähti, numbreid "
 "ja allkriipse."
 
-#: src/monitor.rs:188
+#: src/monitor.rs:153
 msgid "Switchcraft Monitor"
 msgstr "Switchcraft monitor"
 
-#: src/monitor.rs:189
+#: src/monitor.rs:154
 msgid "Monitor theme changes and run commands"
 msgstr "Jälgige teema muudatusi ja käivitage käske"
 
-#: src/preferences.rs:54
+#: src/preferences.rs:59
 msgid "Preferences"
 msgstr "Eelistused"
 
-#: src/preferences.rs:83
+#: src/preferences.rs:88
 msgid "Automatic Switching"
 msgstr "Automaatne ümberlülitamine"
 
-#: src/preferences.rs:85
+#: src/preferences.rs:90
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -302,7 +302,7 @@ msgstr ""
 "KDE Plasma on seadistatud globaalseid teemasid automaatselt vahetama. Selle "
 "ajakava kasutamiseks lülitage see välja."
 
-#: src/preferences.rs:87
+#: src/preferences.rs:92
 msgid ""
 "Switch KDE's default light and dark global themes on a schedule. Needs "
 "background monitoring."
@@ -310,7 +310,7 @@ msgstr ""
 "KDE heledate ja tumedate globaalsete vaiketeemade vahetamine ajakava järgi. "
 "Vajab tausta jälgimist."
 
-#: src/preferences.rs:89
+#: src/preferences.rs:94
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
@@ -318,11 +318,11 @@ msgstr ""
 "Lülitage ajakava alusel heleda ja tumeda stiili vahel. Vajab tausta "
 "jälgimist."
 
-#: src/preferences.rs:96
+#: src/preferences.rs:101
 msgid "Automatic Switching Is Set in KDE"
 msgstr "Automaatne ümberlülitamine on KDE-s seadistatud"
 
-#: src/preferences.rs:98
+#: src/preferences.rs:103
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
@@ -330,144 +330,164 @@ msgstr ""
 "Selle ajakava kasutamiseks lülitage süsteemiseadetes välja valik „Lülita "
 "pimedasse režiimi öösel”."
 
-#: src/preferences.rs:105
+#: src/preferences.rs:110
 msgid "Open Settings"
 msgstr "Avage Seaded"
 
-#: src/preferences.rs:118
+#: src/preferences.rs:123
 msgid "Schedule"
 msgstr "Ajagraafik"
 
-#: src/preferences.rs:120
+#: src/preferences.rs:126
 msgid "Off"
 msgstr "Väljas"
 
-#: src/preferences.rs:121
+#: src/preferences.rs:127
 msgid "Sunset to Sunrise"
 msgstr "Päikeseloojang päikesetõusuni"
 
-#: src/preferences.rs:122
+#: src/preferences.rs:128
 msgid "Custom Times"
 msgstr "Kohandatud ajad"
 
-#: src/preferences.rs:141
+#: src/preferences.rs:148
+msgid "Location"
+msgstr "Asukoht"
+
+#: src/preferences.rs:151
+msgid "Automatic"
+msgstr "Automaatne"
+
+#: src/preferences.rs:152
+msgid "Manual"
+msgstr "Käsitsi"
+
+#: src/preferences.rs:167
+msgid "Latitude"
+msgstr "Laiuskraad"
+
+#: src/preferences.rs:168
+msgid "Longitude"
+msgstr "Pikkuskraad"
+
+#: src/preferences.rs:175
 msgid "Light From"
 msgstr "Valgus alates"
 
-#: src/preferences.rs:142
+#: src/preferences.rs:176
 msgid "Dark From"
 msgstr "Tume alates"
 
-#: src/preferences.rs:161
+#: src/preferences.rs:206
 msgid "Configuration"
 msgstr "Konfiguratsioon"
 
-#: src/preferences.rs:163
+#: src/preferences.rs:208
 msgid "Import or export commands and constants together as a zip archive."
 msgstr "Importige või eksportige käsud ja konstandid koos ZIP-arhiivina."
 
-#: src/preferences.rs:168 src/preferences.rs:341
+#: src/preferences.rs:213 src/preferences.rs:436
 msgid "Import Configuration"
 msgstr "Impordi konfiguratsioon"
 
-#: src/preferences.rs:170
+#: src/preferences.rs:216
 msgid "Replace local commands and constants from a zip file."
 msgstr "Asendage kohalikud käsud ja konstandid ZIP-failist."
 
-#: src/preferences.rs:173
+#: src/preferences.rs:219
 msgid "Import"
 msgstr "Impordi"
 
-#: src/preferences.rs:184 src/preferences.rs:376
+#: src/preferences.rs:230 src/preferences.rs:471
 msgid "Export Configuration"
 msgstr "Ekspordi konfiguratsioon"
 
-#: src/preferences.rs:185
+#: src/preferences.rs:232
 msgid "Save commands and constants into a zip file."
 msgstr "Salvestage käsud ja konstandid zip-faili."
 
-#: src/preferences.rs:187
+#: src/preferences.rs:234
 msgid "Export"
 msgstr "Ekspordi"
 
-#: src/preferences.rs:198
+#: src/preferences.rs:245
 msgid "Danger Zone"
 msgstr "Ohtlik ala"
 
-#: src/preferences.rs:200
+#: src/preferences.rs:247
 msgid "Remove all saved commands and constants from this device."
 msgstr "Eemaldage sellest seadmest kõik salvestatud käsud ja konstandid."
 
-#: src/preferences.rs:205
+#: src/preferences.rs:252
 msgid "Delete All Configuration"
 msgstr "Kustuta kogu konfiguratsioon"
 
-#: src/preferences.rs:207
+#: src/preferences.rs:255
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr "Kustutab commands.json ja constants.json. Seda ei saa tagasi võtta."
 
-#: src/preferences.rs:243
+#: src/preferences.rs:338
 msgid "Location unknown"
 msgstr "Asukoht teadmata"
 
-#: src/preferences.rs:249
+#: src/preferences.rs:344
 msgid "The sun stays down today"
 msgstr "Päike püsib täna loojas"
 
-#: src/preferences.rs:252
+#: src/preferences.rs:347
 msgid "The sun stays up today"
 msgstr "Päike püsib täna üleval"
 
-#: src/preferences.rs:258
+#: src/preferences.rs:353
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "Päikesetõus %s, päikeseloojang %s"
 
-#: src/preferences.rs:265
+#: src/preferences.rs:360
 msgid "Could not open System Settings"
 msgstr "Süsteemi seadeid ei saanud avada"
 
-#: src/preferences.rs:274
+#: src/preferences.rs:369
 msgid "Hour"
 msgstr "Tund"
 
-#: src/preferences.rs:275
+#: src/preferences.rs:370
 msgid "Minute"
 msgstr "Minut"
 
-#: src/preferences.rs:358
+#: src/preferences.rs:453
 msgid "Configuration imported"
 msgstr "Konfiguratsioon imporditud"
 
-#: src/preferences.rs:368
+#: src/preferences.rs:463
 #, c-format
 msgid "Import failed: %s"
 msgstr "Import ebaõnnestus: %s"
 
-#: src/preferences.rs:393
+#: src/preferences.rs:488
 msgid "Configuration exported"
 msgstr "Konfiguratsioon eksporditud"
 
-#: src/preferences.rs:403
+#: src/preferences.rs:498
 #, c-format
 msgid "Export failed: %s"
 msgstr "Eksport ebaõnnestus: %s"
 
-#: src/preferences.rs:411
+#: src/preferences.rs:506
 msgid "Delete all configuration?"
 msgstr "Kas kustutada kogu konfiguratsioon?"
 
-#: src/preferences.rs:413
+#: src/preferences.rs:508
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr ""
 "See eemaldab kõik käsud ja konstandid. Seda toimingut ei saa tagasi võtta."
 
-#: src/preferences.rs:442
+#: src/preferences.rs:537
 msgid "Configuration deleted"
 msgstr "Konfiguratsioon kustutatud"
 
-#: src/preferences.rs:447
+#: src/preferences.rs:542
 #, c-format
 msgid "Delete failed: %s"
 msgstr "Kustutamine ebaõnnestus: %s"
@@ -637,20 +657,45 @@ msgstr ""
 "jaoks. Vahemiku välised väärtused tähendavad, et ükski pole teada ja asukoha "
 "annab süsteemi ajavöönd."
 
+#: data/com.github.Switchcraft.gschema.xml:42
+msgid "Location source"
+msgstr "Asukoha allikas"
+
+#: data/com.github.Switchcraft.gschema.xml:43
+msgid ""
+"Where the location for sunrise and sunset comes from: GeoClue, else the "
+"system time zone (auto), or manual-coordinates (manual)."
+msgstr ""
+"Kust võetakse päikesetõusu ja -loojangu asukoht: GeoClue'st, muidu süsteemi "
+"ajavööndist (auto), või võtmest manual-coordinates (manual)."
+
+#: data/com.github.Switchcraft.gschema.xml:47
+msgid "Manual location"
+msgstr "Käsitsi määratud asukoht"
+
+#: data/com.github.Switchcraft.gschema.xml:48
+msgid ""
+"Latitude and longitude entered by the user, used when location-mode is "
+"manual. Out of range values mean none is set, and the system time zone gives "
+"the location."
+msgstr ""
+"Kasutaja sisestatud laius- ja pikkuskraad, mida kasutatakse, kui location-"
+"mode on manual. Vahemikust väljas olevad väärtused tähendavad, et asukohta "
+"pole määratud, ja asukoha annab süsteemi ajavöönd."
+
 #: data/com.github.Switchcraft.metainfo.xml.in:4
 msgid "Switchcraft"
 msgstr "Switchcraft"
 
 #: data/com.github.Switchcraft.metainfo.xml.in:6
-#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Arnis Kemlers"
 msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:9
+#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Automate light and dark theme switching"
 msgstr "Automatiseeri heleda ja tumeda teema vahetamine"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
+#: data/com.github.Switchcraft.metainfo.xml.in:12
 msgid ""
 "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
 "every switch it runs your shell commands and applies per-theme settings such "
@@ -662,7 +707,7 @@ msgstr ""
 "sätted, näiteks töölaua tausta ning ikooni-, GTK- ja Kvantum-teemad. Nii "
 "püsivad sünkroonis ka rakendused, mis süsteemi stiili ei järgi."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:14
+#: data/com.github.Switchcraft.metainfo.xml.in:13
 msgid ""
 "It can also switch the style for you at sunset and sunrise or at custom "
 "times."
@@ -670,7 +715,7 @@ msgstr ""
 "Samuti saab see stiili teie eest vahetada päikeseloojangul ja päikesetõusul "
 "või kohandatud aegadel."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:41
+#: data/com.github.Switchcraft.metainfo.xml.in:43
 msgid ""
 "Built-in commands: pick a setting and a value from a list instead of typing "
 "a command"
@@ -678,17 +723,17 @@ msgstr ""
 "Sisseehitatud käsud: valige loendist säte ja väärtus, selle asemel et käsku "
 "tippida"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:42
+#: data/com.github.Switchcraft.metainfo.xml.in:44
 msgid "KDE Plasma and Kvantum support"
 msgstr "KDE Plasma ja Kvantumi tugi"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
+#: data/com.github.Switchcraft.metainfo.xml.in:45
 msgid "Automatic switching at sunset and sunrise or at custom times"
 msgstr ""
 "Automaatne lülitamine päikeseloojangul ja päikesetõusul või kohandatud "
 "aegadel"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
+#: data/com.github.Switchcraft.metainfo.xml.in:46
 msgid ""
 "Redesigned command list with drag-and-drop reordering, command testing and "
 "undo"
@@ -696,7 +741,7 @@ msgstr ""
 "Ümberkujundatud käsuloend lohistamisega ümberjärjestamise, käskude testimise "
 "ja tagasivõtmisega"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
+#: data/com.github.Switchcraft.metainfo.xml.in:47
 msgid "Translated into 22 languages"
 msgstr "Tõlgitud 22 keelde"
 

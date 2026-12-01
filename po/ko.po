@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-11-23 16:40+0200\n"
+"POT-Creation-Date: 2026-12-01 10:05+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -17,132 +17,132 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/application.rs:153
+#: src/application.rs:135
 msgid "Show version information"
 msgstr "버전 정보 표시"
 
-#: src/application.rs:161
+#: src/application.rs:143
 msgid "Run in background for theme monitoring"
 msgstr "테마 모니터링을 위해 백그라운드에서 실행"
 
-#: src/builtins.rs:373
+#: src/builtins.rs:377
 msgid "Color Scheme"
 msgstr "색 구성표"
 
-#: src/builtins.rs:374
+#: src/builtins.rs:378
 msgid "Accent Color"
 msgstr "색 강조"
 
-#: src/builtins.rs:375
+#: src/builtins.rs:379
 msgid "Icon Theme"
 msgstr "아이콘 테마"
 
-#: src/builtins.rs:376
+#: src/builtins.rs:380
 msgid "GTK Theme"
 msgstr "GTK 테마"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:381
 msgid "Cursor Theme"
 msgstr "커서 테마"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:382
 msgid "Shell Theme"
 msgstr "쉘 테마"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:383
 msgid "Wallpaper"
 msgstr "바탕화면"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:384
 msgid "Night Light"
 msgstr "야간 조명"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:385
 msgid "Global Theme"
 msgstr "글로벌 테마"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:386
 msgid "Plasma Style"
 msgstr "Plasma 스타일"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:387
 msgid "Kvantum Theme"
 msgstr "Kvantum 테마"
 
-#: src/builtins.rs:433
+#: src/builtins.rs:437
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "밝은 스타일로 전환하고 어두운 모드에서 반복합니다."
 
-#: src/builtins.rs:436
+#: src/builtins.rs:440
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "어두운 스타일로 전환하고 밝은 모드에서 반복됩니다."
 
-#: src/builtins.rs:458
+#: src/builtins.rs:462
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s은(는) 이미 이 모드로 설정되어 있습니다."
 
-#: src/builtins.rs:465
+#: src/builtins.rs:469
 msgid "This command is already in this mode"
 msgstr "이 명령은 이미 이 모드에 있습니다."
 
-#: src/bundle.rs:16
+#: src/bundle.rs:17
 msgid "Destination must be a local file."
 msgstr "대상은 로컬 파일이어야 합니다."
 
-#: src/bundle.rs:21
+#: src/bundle.rs:22
 msgid "Failed to prepare destination directory."
 msgstr "대상 디렉터리를 준비하지 못했습니다."
 
-#: src/bundle.rs:28
+#: src/bundle.rs:29
 msgid "Unable to overwrite existing archive."
 msgstr "기존 아카이브를 덮어쓸 수 없습니다."
 
-#: src/bundle.rs:41
+#: src/bundle.rs:42
 #, c-format
 msgid "Failed to write archive: %s"
 msgstr "아카이브를 쓰지 못했습니다: %s"
 
-#: src/bundle.rs:97
+#: src/bundle.rs:98
 msgid "Archive must be a local file."
 msgstr "아카이브는 로컬 파일이어야 합니다."
 
-#: src/bundle.rs:103
+#: src/bundle.rs:104
 #, c-format
 msgid "Failed to unpack archive: %s"
 msgstr "아카이브 압축을 풀지 못했습니다: %s"
 
-#: src/bundle.rs:118
+#: src/bundle.rs:119
 msgid "Archive must contain commands.json and constants.json at the top level."
 msgstr ""
 "아카이브에는 최상위 수준의 commands.json 및 constants.json가 포함되어야 합니"
 "다."
 
-#: src/bundle.rs:130
+#: src/bundle.rs:127
 msgid "commands.json is not a JSON object."
 msgstr "commands.json은 JSON 객체가 아닙니다."
 
-#: src/bundle.rs:140
+#: src/bundle.rs:133
 msgid "constants.json is not a JSON object."
 msgstr "constants.json는 JSON 개체가 아닙니다."
 
-#: src/bundle.rs:154
+#: src/bundle.rs:146
 msgid "constants.json must only contain string values."
 msgstr "constants.json에는 문자열 값만 포함되어야 합니다."
 
-#: src/bundle.rs:164
+#: src/bundle.rs:153
 msgid "theme_settings.json is not a JSON object."
 msgstr "theme_settings.json은 JSON 개체가 아닙니다."
 
-#: src/bundle.rs:181
+#: src/bundle.rs:170
 msgid "Failed to remove commands.json."
 msgstr "commands.json을 제거하지 못했습니다."
 
-#: src/bundle.rs:186
+#: src/bundle.rs:175
 msgid "Failed to remove constants.json."
 msgstr "constants.json를 제거하지 못했습니다."
 
-#: src/bundle.rs:191
+#: src/bundle.rs:180
 msgid "Failed to remove theme_settings.json."
 msgstr "theme_settings.json을 제거하지 못했습니다."
 
@@ -226,50 +226,50 @@ msgstr "배경화면 선택"
 msgid "Constants"
 msgstr "상수"
 
-#: src/constants_window.rs:66 src/constants_window.rs:224
+#: src/constants_window.rs:68 src/constants_window.rs:226
 msgid "Add Constant"
 msgstr "상수 추가"
 
-#: src/constants_window.rs:84
+#: src/constants_window.rs:86
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
 "{NAME}."
 msgstr "명령에 사용할 상수를 정의합니다. $NAME 또는 ${NAME}으로 참조하세요."
 
-#: src/constants_window.rs:104
+#: src/constants_window.rs:106
 msgid "No Constants"
 msgstr "상수 없음"
 
-#: src/constants_window.rs:105
+#: src/constants_window.rs:107
 msgid "Click the '+' button to define a constant."
 msgstr "'+' 버튼을 클릭하여 상수를 정의합니다."
 
-#: src/constants_window.rs:181
+#: src/constants_window.rs:183
 msgid "Edit constant"
 msgstr "상수 편집"
 
-#: src/constants_window.rs:193
+#: src/constants_window.rs:195
 msgid "Remove constant"
 msgstr "상수 제거"
 
-#: src/constants_window.rs:222
+#: src/constants_window.rs:224
 msgid "Edit Constant"
 msgstr "상수 편집"
 
-#: src/constants_window.rs:229
+#: src/constants_window.rs:231
 msgid "Define a constant name and value."
 msgstr "상수 이름과 값을 정의합니다."
 
-#: src/constants_window.rs:255
+#: src/constants_window.rs:257
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "상수 이름(예: D2DL_SCHEMA)"
 
-#: src/constants_window.rs:265
+#: src/constants_window.rs:267
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "값(예: org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:274
+#: src/constants_window.rs:276
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -278,23 +278,23 @@ msgstr ""
 "$NAME 또는 ${NAME}으로 명령에 사용합니다. 이름에는 문자, 숫자, 밑줄이 사용됩"
 "니다."
 
-#: src/monitor.rs:188
+#: src/monitor.rs:153
 msgid "Switchcraft Monitor"
 msgstr "Switchcraft 모니터"
 
-#: src/monitor.rs:189
+#: src/monitor.rs:154
 msgid "Monitor theme changes and run commands"
 msgstr "테마 변경 사항을 모니터링하고 명령을 실행하세요"
 
-#: src/preferences.rs:54
+#: src/preferences.rs:59
 msgid "Preferences"
 msgstr "기본 설정"
 
-#: src/preferences.rs:83
+#: src/preferences.rs:88
 msgid "Automatic Switching"
 msgstr "자동 전환"
 
-#: src/preferences.rs:85
+#: src/preferences.rs:90
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -302,7 +302,7 @@ msgstr ""
 "KDE Plasma는 전역 테마를 자동으로 전환하도록 설정되어 있습니다. 이 일정을 사"
 "용하려면 이 기능을 끄세요."
 
-#: src/preferences.rs:87
+#: src/preferences.rs:92
 msgid ""
 "Switch KDE's default light and dark global themes on a schedule. Needs "
 "background monitoring."
@@ -310,7 +310,7 @@ msgstr ""
 "KDE의 기본 밝은 테마와 어두운 전역 테마를 일정에 따라 전환하세요. 백그라운드 "
 "모니터링이 필요합니다."
 
-#: src/preferences.rs:89
+#: src/preferences.rs:94
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
@@ -318,155 +318,175 @@ msgstr ""
 "일정에 따라 밝은 스타일과 어두운 스타일 사이를 전환하세요. 백그라운드 모니터"
 "링이 필요합니다."
 
-#: src/preferences.rs:96
+#: src/preferences.rs:101
 msgid "Automatic Switching Is Set in KDE"
 msgstr "KDE에서 자동 전환이 설정되었습니다"
 
-#: src/preferences.rs:98
+#: src/preferences.rs:103
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
 msgstr ""
 "이 일정을 사용하려면 시스템 설정에서 \"밤에 다크 모드로 전환\"을 끄세요."
 
-#: src/preferences.rs:105
+#: src/preferences.rs:110
 msgid "Open Settings"
 msgstr "설정 열기"
 
-#: src/preferences.rs:118
+#: src/preferences.rs:123
 msgid "Schedule"
 msgstr "일정"
 
-#: src/preferences.rs:120
+#: src/preferences.rs:126
 msgid "Off"
 msgstr "꺼짐"
 
-#: src/preferences.rs:121
+#: src/preferences.rs:127
 msgid "Sunset to Sunrise"
 msgstr "일몰부터 일출까지"
 
-#: src/preferences.rs:122
+#: src/preferences.rs:128
 msgid "Custom Times"
 msgstr "맞춤 시간"
 
-#: src/preferences.rs:141
+#: src/preferences.rs:148
+msgid "Location"
+msgstr "위치"
+
+#: src/preferences.rs:151
+msgid "Automatic"
+msgstr "자동"
+
+#: src/preferences.rs:152
+msgid "Manual"
+msgstr "수동"
+
+#: src/preferences.rs:167
+msgid "Latitude"
+msgstr "위도"
+
+#: src/preferences.rs:168
+msgid "Longitude"
+msgstr "경도"
+
+#: src/preferences.rs:175
 msgid "Light From"
 msgstr "라이트 시작"
 
-#: src/preferences.rs:142
+#: src/preferences.rs:176
 msgid "Dark From"
 msgstr "다크 시작"
 
-#: src/preferences.rs:161
+#: src/preferences.rs:206
 msgid "Configuration"
 msgstr "구성"
 
-#: src/preferences.rs:163
+#: src/preferences.rs:208
 msgid "Import or export commands and constants together as a zip archive."
 msgstr "명령과 상수를 zip 아카이브로 함께 가져오거나 내보냅니다."
 
-#: src/preferences.rs:168 src/preferences.rs:341
+#: src/preferences.rs:213 src/preferences.rs:436
 msgid "Import Configuration"
 msgstr "구성 가져오기"
 
-#: src/preferences.rs:170
+#: src/preferences.rs:216
 msgid "Replace local commands and constants from a zip file."
 msgstr "zip 파일에서 로컬 명령과 상수를 바꿉니다."
 
-#: src/preferences.rs:173
+#: src/preferences.rs:219
 msgid "Import"
 msgstr "가져오기"
 
-#: src/preferences.rs:184 src/preferences.rs:376
+#: src/preferences.rs:230 src/preferences.rs:471
 msgid "Export Configuration"
 msgstr "구성 내보내기"
 
-#: src/preferences.rs:185
+#: src/preferences.rs:232
 msgid "Save commands and constants into a zip file."
 msgstr "명령과 상수를 zip 파일에 저장합니다."
 
-#: src/preferences.rs:187
+#: src/preferences.rs:234
 msgid "Export"
 msgstr "내보내기"
 
-#: src/preferences.rs:198
+#: src/preferences.rs:245
 msgid "Danger Zone"
 msgstr "위험지대"
 
-#: src/preferences.rs:200
+#: src/preferences.rs:247
 msgid "Remove all saved commands and constants from this device."
 msgstr "이 장치에서 저장된 명령과 상수를 모두 제거합니다."
 
-#: src/preferences.rs:205
+#: src/preferences.rs:252
 msgid "Delete All Configuration"
 msgstr "모든 구성 삭제"
 
-#: src/preferences.rs:207
+#: src/preferences.rs:255
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr ""
 "commands.json과 constants.json를 삭제합니다. 이 작업은 취소할 수 없습니다."
 
-#: src/preferences.rs:243
+#: src/preferences.rs:338
 msgid "Location unknown"
 msgstr "위치 알 수 없음"
 
-#: src/preferences.rs:249
+#: src/preferences.rs:344
 msgid "The sun stays down today"
 msgstr "오늘은 해가 뜨지 않습니다"
 
-#: src/preferences.rs:252
+#: src/preferences.rs:347
 msgid "The sun stays up today"
 msgstr "오늘은 해가 지지 않습니다"
 
-#: src/preferences.rs:258
+#: src/preferences.rs:353
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "일출 %s, 일몰 %s"
 
-#: src/preferences.rs:265
+#: src/preferences.rs:360
 msgid "Could not open System Settings"
 msgstr "시스템 설정을 열 수 없습니다."
 
-#: src/preferences.rs:274
+#: src/preferences.rs:369
 msgid "Hour"
 msgstr "시"
 
-#: src/preferences.rs:275
+#: src/preferences.rs:370
 msgid "Minute"
 msgstr "분"
 
-#: src/preferences.rs:358
+#: src/preferences.rs:453
 msgid "Configuration imported"
 msgstr "구성을 가져왔습니다"
 
-#: src/preferences.rs:368
+#: src/preferences.rs:463
 #, c-format
 msgid "Import failed: %s"
 msgstr "가져오기 실패: %s"
 
-#: src/preferences.rs:393
+#: src/preferences.rs:488
 msgid "Configuration exported"
 msgstr "구성을 내보냈습니다"
 
-#: src/preferences.rs:403
+#: src/preferences.rs:498
 #, c-format
 msgid "Export failed: %s"
 msgstr "내보내기 실패: %s"
 
-#: src/preferences.rs:411
+#: src/preferences.rs:506
 msgid "Delete all configuration?"
 msgstr "모든 구성을 삭제하시겠습니까?"
 
-#: src/preferences.rs:413
+#: src/preferences.rs:508
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr "그러면 모든 명령과 상수가 제거됩니다. 이 작업은 취소할 수 없습니다."
 
-#: src/preferences.rs:442
+#: src/preferences.rs:537
 msgid "Configuration deleted"
 msgstr "구성을 삭제했습니다"
 
-#: src/preferences.rs:447
+#: src/preferences.rs:542
 #, c-format
 msgid "Delete failed: %s"
 msgstr "삭제 실패: %s"
@@ -633,20 +653,45 @@ msgstr ""
 "일출과 일몰에 사용되는 GeoClue의 위도와 경도입니다. 범위를 벗어난 값은 알려"
 "진 것이 없음을 의미하며 시스템 시간대가 위치를 제공합니다."
 
+#: data/com.github.Switchcraft.gschema.xml:42
+msgid "Location source"
+msgstr "위치 출처"
+
+#: data/com.github.Switchcraft.gschema.xml:43
+msgid ""
+"Where the location for sunrise and sunset comes from: GeoClue, else the "
+"system time zone (auto), or manual-coordinates (manual)."
+msgstr ""
+"일출과 일몰에 사용할 위치를 가져오는 곳: GeoClue, 사용할 수 없으면 시스템 시"
+"간대 (auto), 또는 manual-coordinates (manual)."
+
+#: data/com.github.Switchcraft.gschema.xml:47
+msgid "Manual location"
+msgstr "수동 위치"
+
+#: data/com.github.Switchcraft.gschema.xml:48
+msgid ""
+"Latitude and longitude entered by the user, used when location-mode is "
+"manual. Out of range values mean none is set, and the system time zone gives "
+"the location."
+msgstr ""
+"사용자가 입력한 위도와 경도로, location-mode가 manual일 때 사용됩니다. 범위"
+"를 벗어난 값은 설정된 위치가 없음을 뜻하며, 이때는 시스템 시간대가 위치를 정"
+"합니다."
+
 #: data/com.github.Switchcraft.metainfo.xml.in:4
 msgid "Switchcraft"
 msgstr "Switchcraft"
 
 #: data/com.github.Switchcraft.metainfo.xml.in:6
-#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Arnis Kemlers"
 msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:9
+#: data/com.github.Switchcraft.metainfo.xml.in:8
 msgid "Automate light and dark theme switching"
 msgstr "밝은 테마와 어두운 테마 전환 자동화"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
+#: data/com.github.Switchcraft.metainfo.xml.in:12
 msgid ""
 "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
 "every switch it runs your shell commands and applies per-theme settings such "
@@ -658,34 +703,34 @@ msgstr ""
 "와 같은 테마별 설정을 적용합니다. 시스템 스타일을 따르지 않는 응용 프로그램"
 "도 동기화된 상태로 유지됩니다."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:14
+#: data/com.github.Switchcraft.metainfo.xml.in:13
 msgid ""
 "It can also switch the style for you at sunset and sunrise or at custom "
 "times."
 msgstr ""
 "일몰과 일출 시 또는 맞춤 시간에 스타일을 자동으로 전환할 수도 있습니다."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:41
+#: data/com.github.Switchcraft.metainfo.xml.in:43
 msgid ""
 "Built-in commands: pick a setting and a value from a list instead of typing "
 "a command"
 msgstr "내장 명령: 명령을 입력하는 대신 목록에서 설정과 값을 선택"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:42
+#: data/com.github.Switchcraft.metainfo.xml.in:44
 msgid "KDE Plasma and Kvantum support"
 msgstr "KDE Plasma 및 Kvantum 지원"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
+#: data/com.github.Switchcraft.metainfo.xml.in:45
 msgid "Automatic switching at sunset and sunrise or at custom times"
 msgstr "일몰과 일출 시 또는 맞춤 시간에 자동 전환"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
+#: data/com.github.Switchcraft.metainfo.xml.in:46
 msgid ""
 "Redesigned command list with drag-and-drop reordering, command testing and "
 "undo"
 msgstr "드래그 앤 드롭 재정렬, 명령 테스트, 실행 취소를 갖춘 새로운 명령 목록"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
+#: data/com.github.Switchcraft.metainfo.xml.in:47
 msgid "Translated into 22 languages"
 msgstr "22개 언어로 번역"
 
