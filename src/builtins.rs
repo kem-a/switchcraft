@@ -65,7 +65,9 @@ fn lookup_schema(schema_id: &str) -> (Option<gio::SettingsSchema>, Option<String
         return (schema, None);
     }
 
-    for base_dir in [util::user_data_dir().as_str(), "/usr/share"] {
+    let mut base_dirs = vec![util::user_data_dir()];
+    base_dirs.extend(util::system_data_dirs());
+    for base_dir in &base_dirs {
         let dir = util::build_filename(&[
             base_dir,
             "gnome-shell",
@@ -324,16 +326,16 @@ fn scan_shell_themes() -> Vec<String> {
 
 fn get_icon_search_dirs() -> Vec<String> {
     let home = util::home_dir();
-    vec![
-        "/usr/share/icons".to_string(),
-        util::build_filename(&[&home, ".local", "share", "icons"]),
-        util::build_filename(&[&home, ".icons"]),
-    ]
+    let mut dirs = util::system_data_subdirs("icons");
+    dirs.push(util::build_filename(&[&home, ".local", "share", "icons"]));
+    dirs.push(util::build_filename(&[&home, ".icons"]));
+    dirs
 }
 
-// The directories libXcursor searches, or XCURSOR_PATH when it is set.
-// Plasma's cursor theme tool uses this path only when the variable is set;
-// otherwise it leaves out ~/.local/share/icons.
+// The directories libXcursor searches, with the system data folders in place
+// of /usr/share, or XCURSOR_PATH when it is set. Plasma's cursor theme tool
+// uses this path only when the variable is set; otherwise it leaves out
+// ~/.local/share/icons.
 pub fn get_cursor_search_dirs() -> Vec<String> {
     let home = util::home_dir();
     let mut dirs: Vec<String> = match util::getenv("XCURSOR_PATH").filter(|p| !p.is_empty()) {
@@ -341,13 +343,16 @@ pub fn get_cursor_search_dirs() -> Vec<String> {
             .into_iter()
             .map(str::to_string)
             .collect(),
-        None => vec![
-            util::build_filename(&[&home, ".local", "share", "icons"]),
-            util::build_filename(&[&home, ".icons"]),
-            "/usr/share/icons".to_string(),
-            "/usr/share/pixmaps".to_string(),
-            "/usr/X11R6/lib/X11/icons".to_string(),
-        ],
+        None => {
+            let mut dirs = vec![
+                util::build_filename(&[&home, ".local", "share", "icons"]),
+                util::build_filename(&[&home, ".icons"]),
+            ];
+            dirs.extend(util::system_data_subdirs("icons"));
+            dirs.extend(util::system_data_subdirs("pixmaps"));
+            dirs.push("/usr/X11R6/lib/X11/icons".to_string());
+            dirs
+        }
     };
 
     // XCURSOR_PATH expands a leading ~/ to the home folder
@@ -361,11 +366,10 @@ pub fn get_cursor_search_dirs() -> Vec<String> {
 
 fn get_theme_search_dirs() -> Vec<String> {
     let home = util::home_dir();
-    vec![
-        "/usr/share/themes".to_string(),
-        util::build_filename(&[&home, ".local", "share", "themes"]),
-        util::build_filename(&[&home, ".themes"]),
-    ]
+    let mut dirs = util::system_data_subdirs("themes");
+    dirs.push(util::build_filename(&[&home, ".local", "share", "themes"]));
+    dirs.push(util::build_filename(&[&home, ".themes"]));
+    dirs
 }
 
 pub fn get_builtin_title(setting_id: &str) -> String {

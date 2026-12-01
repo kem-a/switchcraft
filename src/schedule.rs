@@ -383,18 +383,25 @@ pub fn get_location(settings: &gio::Settings) -> Option<(f64, f64)> {
 
 fn get_time_zone_location() -> Option<(f64, f64)> {
     let zone = glib::TimeZone::local().identifier().to_string();
+    // TZDIR first, like GLib. NixOS has no /usr/share and sets it.
+    let mut dirs: Vec<String> = util::getenv("TZDIR")
+        .filter(|dir| !dir.is_empty())
+        .into_iter()
+        .collect();
+    dirs.extend(util::system_data_subdirs("zoneinfo"));
     for name in ["zone1970.tab", "zone.tab"] {
-        let Some(contents) = kde::read_text(&util::build_filename(&["/usr/share/zoneinfo", name]))
-        else {
-            continue;
-        };
-        for line in util::split(&contents, "\n") {
-            let fields = util::split(line, "\t");
-            if fields.len() >= 3
-                && fields[2] == zone
-                && let Some(location) = parse_coordinates(fields[1])
-            {
-                return Some(location);
+        for dir in &dirs {
+            let Some(contents) = kde::read_text(&util::build_filename(&[dir, name])) else {
+                continue;
+            };
+            for line in util::split(&contents, "\n") {
+                let fields = util::split(line, "\t");
+                if fields.len() >= 3
+                    && fields[2] == zone
+                    && let Some(location) = parse_coordinates(fields[1])
+                {
+                    return Some(location);
+                }
             }
         }
     }

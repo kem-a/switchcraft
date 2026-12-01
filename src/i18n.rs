@@ -33,16 +33,19 @@ pub fn init_i18n() {
     }
 
     let domain = util::cstr(GETTEXT_PACKAGE);
-    let dir = util::cstr(&get_locale_dir());
     let codeset = util::cstr("UTF-8");
     unsafe {
-        bindtextdomain(domain.as_ptr(), dir.as_ptr());
+        // Unbound, gettext uses its default, /usr/share/locale
+        if let Some(dir) = get_locale_dir() {
+            let dir = util::cstr(&dir);
+            bindtextdomain(domain.as_ptr(), dir.as_ptr());
+        }
         bind_textdomain_codeset(domain.as_ptr(), codeset.as_ptr());
         textdomain(domain.as_ptr());
     }
 }
 
-fn get_locale_dir() -> String {
+fn get_locale_dir() -> Option<String> {
     // Check next to the running binary first. This covers local installs
     // and both AppImage layouts without trusting an inherited APPDIR.
     if let Ok(exe_path) = std::fs::read_link("/proc/self/exe") {
@@ -50,23 +53,23 @@ fn get_locale_dir() -> String {
         let local_locale =
             util::build_filename(&[&util::dirname(&exe_path), "..", "share", "locale"]);
         if util::is_dir(&local_locale) {
-            return local_locale;
+            return Some(local_locale);
         }
     }
 
     if let Some(appdir) = util::getenv("APPDIR").filter(|a| !a.is_empty()) {
         let bundled = util::build_filename(&[&appdir, "share", "locale"]);
         if util::is_dir(&bundled) {
-            return bundled;
+            return Some(bundled);
         }
 
         let classic = util::build_filename(&[&appdir, "usr", "share", "locale"]);
         if util::is_dir(&classic) {
-            return classic;
+            return Some(classic);
         }
     }
 
-    "/usr/share/locale".to_string()
+    None
 }
 
 // _() in the Vala version

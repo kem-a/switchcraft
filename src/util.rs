@@ -127,6 +127,16 @@ pub fn system_data_dirs() -> Vec<String> {
         .collect()
 }
 
+// The subfolder in each system data folder. Use this instead of a hardcoded
+// /usr/share: the AnyLinux build (quick-sharun) rewrites every /usr/share in
+// the binary to point into the AppImage.
+pub fn system_data_subdirs(subdir: &str) -> Vec<String> {
+    system_data_dirs()
+        .iter()
+        .map(|dir| build_filename(&[dir, subdir]))
+        .collect()
+}
+
 pub fn system_config_dirs() -> Vec<String> {
     glib::system_config_dirs()
         .iter()
