@@ -115,7 +115,10 @@ impl ThemeSchedule {
     }
 
     fn on_settings_changed(self: &Rc<Self>, key: &str) {
-        if key == "schedule-mode" || key == "light-time" || key == "dark-time" {
+        if matches!(
+            key,
+            "schedule-mode" | "light-time" | "dark-time" | "location-mode" | "manual-coordinates"
+        ) {
             // A changed schedule applies now, even over a manual switch
             *self.applied_scheme.borrow_mut() = None;
         } else if key != "last-coordinates" {
@@ -192,9 +195,11 @@ impl ThemeSchedule {
         }
     }
 
-    // GeoClue runs only for the sun schedule
+    // GeoClue runs only for the sun schedule with the automatic location
     fn update_geoclue(self: &Rc<Self>) {
-        let wanted = !self.stopped.get() && self.settings.string("schedule-mode") == "sun";
+        let wanted = !self.stopped.get()
+            && self.settings.string("schedule-mode") == "sun"
+            && self.settings.string("location-mode") == "auto";
         if wanted && self.geoclue.borrow().is_none() && !self.geoclue_starting.get() {
             let schedule = self.clone();
             glib::spawn_future_local(async move { schedule.start_geoclue().await });
@@ -370,15 +375,23 @@ pub fn get_scheduled_dark(settings: &gio::Settings, time: &glib::DateTime) -> Op
     }
 }
 
-// GeoClue's last location, else the main city of the system time zone
+// The manual location or GeoClue's last one, else the main city of the
+// system time zone
 pub fn get_location(settings: &gio::Settings) -> Option<(f64, f64)> {
-    let coordinates = settings.value("last-coordinates");
+    let key = if settings.string("location-mode") == "manual" {
+        "manual-coordinates"
+    } else {
+        "last-coordinates"
+    };
+    get_coordinates(settings, key).or_else(get_time_zone_location)
+}
+
+// None when the key holds out of range values, which mean none is set
+pub fn get_coordinates(settings: &gio::Settings, key: &str) -> Option<(f64, f64)> {
+    let coordinates = settings.value(key);
     let latitude = coordinates.child_value(0).get::<f64>().unwrap_or_default();
     let longitude = coordinates.child_value(1).get::<f64>().unwrap_or_default();
-    if latitude.abs() <= 90.0 && longitude.abs() <= 180.0 {
-        return Some((latitude, longitude));
-    }
-    get_time_zone_location()
+    (latitude.abs() <= 90.0 && longitude.abs() <= 180.0).then_some((latitude, longitude))
 }
 
 fn get_time_zone_location() -> Option<(f64, f64)> {

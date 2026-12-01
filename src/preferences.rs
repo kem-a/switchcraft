@@ -14,6 +14,8 @@ use crate::window::MainWindow;
 
 // Values of the schedule-mode key, in the order of the dropdown
 const SCHEDULE_MODES: [&str; 3] = ["off", "sun", "custom"];
+// Values of the location-mode key, in the order of the dropdown
+const LOCATION_MODES: [&str; 2] = ["auto", "manual"];
 const TIME_SPAN_DAY: i64 = 86_400_000_000;
 
 mod imp {
@@ -24,6 +26,9 @@ mod imp {
         pub main_window: OnceCell<MainWindow>,
         pub settings: OnceCell<gio::Settings>,
         pub schedule_row: OnceCell<adw::ComboRow>,
+        pub location_row: OnceCell<adw::ComboRow>,
+        pub latitude_row: OnceCell<adw::SpinRow>,
+        pub longitude_row: OnceCell<adw::SpinRow>,
         pub light_row: OnceCell<adw::ActionRow>,
         pub dark_row: OnceCell<adw::ActionRow>,
         pub schedule_locked: Cell<bool>,
@@ -138,23 +143,53 @@ impl PreferencesWindow {
                 obj.update_schedule_rows();
             }
         ));
+        let location_row = adw::ComboRow::new();
+        location_row.set_title(&gettext("Location"));
+        location_row.set_model(Some(&gtk::StringList::new(&[
+            &gettext("Automatic"),
+            &gettext("Manual"),
+        ])));
+        if settings.string("location-mode") == "manual" {
+            location_row.set_selected(1);
+        }
+        location_row.connect_selected_notify(glib::clone!(
+            #[weak(rename_to = obj)]
+            self,
+            move |row| obj.on_location_mode_changed(LOCATION_MODES[row.selected() as usize])
+        ));
+
+        // Manual starts from the location in use, so it only needs a correction
+        let (latitude, longitude) = schedule::get_coordinates(&settings, "manual-coordinates")
+            .or_else(|| schedule::get_location(&settings))
+            .unwrap_or_default();
+        let latitude_row = self.create_coordinate_row(&gettext("Latitude"), 90.0, latitude);
+        let longitude_row = self.create_coordinate_row(&gettext("Longitude"), 180.0, longitude);
+
         let light_row = self.create_time_row(&gettext("Light From"), "light-time");
         let dark_row = self.create_time_row(&gettext("Dark From"), "dark-time");
         schedule_group.add(&schedule_row);
+        schedule_group.add(&location_row);
+        schedule_group.add(&latitude_row);
+        schedule_group.add(&longitude_row);
         schedule_group.add(&light_row);
         schedule_group.add(&dark_row);
+        imp.location_row.set(location_row).unwrap();
+        imp.latitude_row.set(latitude_row).unwrap();
+        imp.longitude_row.set(longitude_row).unwrap();
         imp.light_row.set(light_row).unwrap();
         imp.dark_row.set(dark_row).unwrap();
 
-        // The monitor saves the location when GeoClue finds one
-        settings.connect_changed(
-            Some("last-coordinates"),
-            glib::clone!(
-                #[weak(rename_to = obj)]
-                self,
-                move |_, _| obj.update_schedule_rows()
-            ),
-        );
+        // The monitor saves GeoClue's fixes, the coordinate rows the manual one
+        for key in ["last-coordinates", "manual-coordinates"] {
+            settings.connect_changed(
+                Some(key),
+                glib::clone!(
+                    #[weak(rename_to = obj)]
+                    self,
+                    move |_, _| obj.update_schedule_rows()
+                ),
+            );
+        }
         self.update_schedule_rows();
 
         let bundle_group = adw::PreferencesGroup::new();
@@ -224,18 +259,65 @@ impl PreferencesWindow {
         let schedule_row = imp.schedule_row.get().unwrap();
         let light_row = imp.light_row.get().unwrap();
         let dark_row = imp.dark_row.get().unwrap();
+        let location_row = imp.location_row.get().unwrap();
+        let latitude_row = imp.latitude_row.get().unwrap();
+        let longitude_row = imp.longitude_row.get().unwrap();
         let locked = imp.schedule_locked.get();
         let mode = SCHEDULE_MODES[schedule_row.selected() as usize];
+        let manual = LOCATION_MODES[location_row.selected() as usize] == "manual";
         light_row.set_visible(mode == "custom");
         dark_row.set_visible(mode == "custom");
+        location_row.set_visible(mode == "sun");
+        latitude_row.set_visible(mode == "sun" && manual);
+        longitude_row.set_visible(mode == "sun" && manual);
         light_row.set_sensitive(!locked);
         dark_row.set_sensitive(!locked);
+        location_row.set_sensitive(!locked);
+        latitude_row.set_sensitive(!locked);
+        longitude_row.set_sensitive(!locked);
         schedule_row.set_sensitive(!locked);
         schedule_row.set_subtitle(&if mode == "sun" {
             self.get_sun_times_text()
         } else {
             String::new()
         });
+    }
+
+    fn on_location_mode_changed(&self, location_mode: &str) {
+        let settings = self.settings();
+        // The rows show the location in use until the user changes them, or
+        // 0, 0 when none is known, which is not saved
+        if location_mode == "manual"
+            && schedule::get_coordinates(settings, "manual-coordinates").is_none()
+            && schedule::get_location(settings).is_some()
+        {
+            self.save_manual_coordinates();
+        }
+        let _ = settings.set_string("location-mode", location_mode);
+        self.update_schedule_rows();
+    }
+
+    fn save_manual_coordinates(&self) {
+        let imp = self.imp();
+        let latitude = imp.latitude_row.get().unwrap().value();
+        let longitude = imp.longitude_row.get().unwrap().value();
+        let _ = self
+            .settings()
+            .set_value("manual-coordinates", &(latitude, longitude).to_variant());
+    }
+
+    // Degrees with four decimals (about 10 m); the buttons step 0.1
+    fn create_coordinate_row(&self, title: &str, max: f64, value: f64) -> adw::SpinRow {
+        let row = adw::SpinRow::with_range(-max, max, 0.1);
+        row.set_title(title);
+        row.set_digits(4);
+        row.set_value(value);
+        row.connect_value_notify(glib::clone!(
+            #[weak(rename_to = obj)]
+            self,
+            move |_| obj.save_manual_coordinates()
+        ));
+        row
     }
 
     fn get_sun_times_text(&self) -> String {

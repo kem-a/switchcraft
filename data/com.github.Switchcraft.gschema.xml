@@ -33,5 +33,19 @@
       <summary>Last known location</summary>
       <description>Latitude and longitude from GeoClue, used for sunrise and sunset. Out of range values mean none is known, and the system time zone gives the location.</description>
     </key>
+    <key name="location-mode" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="manual"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Location source</summary>
+      <description>Where the location for sunrise and sunset comes from: GeoClue, else the system time zone (auto), or manual-coordinates (manual).</description>
+    </key>
+    <key name="manual-coordinates" type="(dd)">
+      <default>(91.0, 181.0)</default>
+      <summary>Manual location</summary>
+      <description>Latitude and longitude entered by the user, used when location-mode is manual. Out of range values mean none is set, and the system time zone gives the location.</description>
+    </key>
   </schema>
 </schemalist>
