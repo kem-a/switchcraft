@@ -1,6 +1,7 @@
 // Desktop detection and KDE Plasma configuration helpers
 
 use gtk::glib;
+use std::path::Path;
 
 use crate::json;
 use crate::spawn;
@@ -27,6 +28,58 @@ pub fn get_desktop() -> &'static str {
     }
 }
 
+// Plasma's icon theme tool, which is not on PATH
+pub const KDE_ICON_TOOL: &str = "plasma-changeicons";
+
+// Folders under an install prefix that hold Plasma's helper programs. Each
+// distribution uses another one.
+const LIBEXEC_SUBDIRS: &[&str] = &[
+    "libexec",
+    "lib",
+    "lib64/libexec",
+    "lib/x86_64-linux-gnu/libexec",
+    "lib/aarch64-linux-gnu/libexec",
+];
+
+// The install prefixes Plasma can be in: the one its plasma-apply tools are
+// in, then those of the data folders. Not a literal /usr: the AnyLinux build
+// (quick-sharun) rewrites every /usr/lib in the binary to point into the
+// AppImage.
+fn get_kde_prefixes() -> Vec<String> {
+    let mut prefixes = Vec::new();
+    // The real file, as NixOS links its tools from elsewhere
+    if let Some(tool) = util::find_program("plasma-apply-colorscheme") {
+        let tool = std::fs::canonicalize(&tool).unwrap_or_else(|_| tool.into());
+        // <prefix>/bin/plasma-apply-colorscheme
+        if let Some(prefix) = tool.parent().and_then(Path::parent) {
+            prefixes.push(prefix.to_string_lossy().into_owned());
+        }
+    }
+    for dir in util::system_data_dirs() {
+        if let Some(prefix) = Path::new(&dir).parent() {
+            prefixes.push(prefix.to_string_lossy().into_owned());
+        }
+    }
+    prefixes
+}
+
+fn find_program_in_prefixes(prefixes: &[String], name: &str) -> Option<String> {
+    for prefix in prefixes {
+        for subdir in LIBEXEC_SUBDIRS {
+            let path = util::build_filename(&[prefix, subdir, name]);
+            if util::file_test(&path, util::FILE_TEST_IS_EXECUTABLE) {
+                return Some(path);
+            }
+        }
+    }
+    None
+}
+
+// Full path of a Plasma helper program that is not on PATH, or None
+pub fn find_kde_libexec_program(name: &str) -> Option<String> {
+    find_program_in_prefixes(&get_kde_prefixes(), name)
+}
+
 // Full path of the Plasma tool that applies the setting, or None
 pub fn get_kde_program(setting_id: &str) -> Option<String> {
     match setting_id {
@@ -36,20 +89,7 @@ pub fn get_kde_program(setting_id: &str) -> Option<String> {
         "kde-cursor-theme" => util::find_program("plasma-apply-cursortheme"),
         "kde-wallpaper" => util::find_program("plasma-apply-wallpaperimage"),
         "kde-icon-theme" => {
-            // Not on PATH, and each distribution keeps it elsewhere
-            for dir in [
-                "/usr/libexec",
-                "/usr/lib",
-                "/usr/lib64/libexec",
-                "/usr/lib/x86_64-linux-gnu/libexec",
-                "/usr/lib/aarch64-linux-gnu/libexec",
-            ] {
-                let path = util::build_filename(&[dir, "plasma-changeicons"]);
-                if util::file_test(&path, util::FILE_TEST_IS_EXECUTABLE) {
-                    return Some(path);
-                }
-            }
-            util::find_program("plasma-changeicons")
+            util::find_program(KDE_ICON_TOOL).or_else(|| find_kde_libexec_program(KDE_ICON_TOOL))
         }
         _ => None,
     }
@@ -220,33 +260,6 @@ pub fn is_kde_auto_switch_enabled() -> bool {
     get_desktop() == "kde" && read_config_bool("kdeglobals", "KDE", "AutomaticLookAndFeel", false)
 }
 
-pub fn get_kde_current_look_and_feel() -> String {
-    read_config_value("kdeglobals", "KDE", "LookAndFeelPackage")
-}
-
-// The global themes Plasma's automatic switch uses. Plasma keeps these next
-// to the current theme in kdeglobals.
-pub fn get_kde_default_look_and_feel(dark: bool) -> String {
-    let value = read_config_value(
-        "kdeglobals",
-        "KDE",
-        if dark {
-            "DefaultDarkLookAndFeel"
-        } else {
-            "DefaultLightLookAndFeel"
-        },
-    );
-    if !value.is_empty() {
-        return value;
-    }
-    if dark {
-        "org.kde.breezedark.desktop"
-    } else {
-        "org.kde.breeze.desktop"
-    }
-    .to_string()
-}
-
 pub fn open_kde_global_theme_settings() -> bool {
     for name in [
         "systemsettings",
@@ -328,5 +341,31 @@ mod tests {
             "a b\tc\nd\re\\fx"
         );
         assert_eq!(unescape_config_value(r"end\"), r"end\");
+    }
+    #[test]
+    fn finds_programs_under_install_prefixes() {
+        let root = std::env::temp_dir().join(format!("switchcraft-kde-{}", std::process::id()));
+        let root_str = root.to_string_lossy().into_owned();
+        let debian = util::build_filename(&[&root_str, "debian"]);
+        let fedora = util::build_filename(&[&root_str, "fedora"]);
+        let tool = |prefix: &str, subdir: &str, mode: u32| {
+            use std::os::unix::fs::PermissionsExt;
+            let dir = util::build_filename(&[prefix, subdir]);
+            std::fs::create_dir_all(&dir).unwrap();
+            let path = util::build_filename(&[&dir, "tool"]);
+            std::fs::write(&path, "").unwrap();
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode)).unwrap();
+            path
+        };
+        let debian_tool = tool(&debian, "lib/x86_64-linux-gnu/libexec", 0o755);
+        // Not executable, so skipped
+        tool(&fedora, "lib", 0o644);
+        let fedora_tool = tool(&fedora, "libexec", 0o755);
+
+        let prefixes = [debian.clone(), fedora.clone()];
+        assert_eq!(find_program_in_prefixes(&prefixes, "tool"), Some(debian_tool));
+        assert_eq!(find_program_in_prefixes(&prefixes[1..], "tool"), Some(fedora_tool));
+        assert_eq!(find_program_in_prefixes(&prefixes, "other"), None);
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

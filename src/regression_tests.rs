@@ -149,6 +149,11 @@ fn builtin_command_lines() {
             "plasma-apply-desktoptheme 'default'",
         ),
         (
+            "kde-icon-theme",
+            "Catalina-reloaded",
+            "plasma-changeicons 'Catalina-reloaded'",
+        ),
+        (
             "kde-cursor-theme",
             "breeze_cursors",
             "plasma-apply-cursortheme 'breeze_cursors'",

@@ -188,11 +188,9 @@ pub fn build_builtin_command(setting_id: &str, value: &str) -> String {
         "kde-global-theme" => return format!("plasma-apply-lookandfeel -a {}", q(value)),
         "kde-color-scheme" => return format!("plasma-apply-colorscheme {}", q(value)),
         "kde-plasma-style" => return format!("plasma-apply-desktoptheme {}", q(value)),
-        "kde-icon-theme" => {
-            let program = kde::get_kde_program(setting_id)
-                .unwrap_or_else(|| "plasma-changeicons".to_string());
-            return format!("{} {}", q(&program), q(value));
-        }
+        // Its folder differs between distributions, so commands find it on
+        // the PATH they run with
+        "kde-icon-theme" => return format!("{} {}", kde::KDE_ICON_TOOL, q(value)),
         "kde-cursor-theme" => return format!("plasma-apply-cursortheme {}", q(value)),
         "kde-wallpaper" => return format!("plasma-apply-wallpaperimage {}", q(value)),
         "kvantum-theme" => return format!("kvantummanager --set {}", q(value)),

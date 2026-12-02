@@ -4,9 +4,11 @@ use gtk::gio;
 use gtk::gio::prelude::*;
 use gtk::glib;
 use std::ffi::{OsStr, OsString};
+use std::path::Path;
 
 use crate::builtins;
 use crate::i18n::i18n_f;
+use crate::kde;
 use crate::spawn;
 use crate::store;
 use crate::util;
@@ -45,6 +47,16 @@ pub fn build_command_env() -> (Vec<OsString>, String) {
     if util::getenv("XCURSOR_PATH").is_none_or(|p| p.is_empty()) {
         let path = builtins::get_cursor_search_dirs().join(":");
         env = spawn::environ_set(env, "XCURSOR_PATH", OsStr::new(&path));
+    }
+    // Plasma's icon theme tool is not on PATH, and commands name it without
+    // its folder, so add the folder at the end
+    if let Some(path) = util::getenv("PATH").filter(|p| !p.is_empty())
+        && util::find_program(kde::KDE_ICON_TOOL).is_none()
+        && let Some(tool) = kde::find_kde_libexec_program(kde::KDE_ICON_TOOL)
+        && let Some(dir) = Path::new(&tool).parent()
+    {
+        let path = format!("{path}:{}", dir.to_string_lossy());
+        env = spawn::environ_set(env, "PATH", OsStr::new(&path));
     }
     // Constants arrive as plain variables. The prefix expands $VARS in
     // their values, like the old bash monitor's eval did.

@@ -1,6 +1,7 @@
 // Switches the light/dark style at sunrise and sunset or at set times. Runs
 // in the background monitor, which then runs the commands for the new style
-// like for any other switch.
+// like for any other switch. KDE has no single light/dark setting, so there
+// the schedule runs the commands of the style itself.
 
 use gtk::gio;
 use gtk::gio::prelude::*;
@@ -10,7 +11,6 @@ use std::rc::{Rc, Weak};
 
 use crate::config::APP_ID;
 use crate::kde;
-use crate::spawn;
 use crate::util;
 
 const GEOCLUE_NAME: &str = "org.freedesktop.GeoClue2";
@@ -25,7 +25,8 @@ pub struct ThemeSchedule {
     // wants another style.
     applied_scheme: RefCell<Option<&'static str>>,
     kde: bool,
-    kde_tool: RefCell<Option<String>>,
+    // Runs the commands of "light" or "dark", on KDE
+    run_commands: Box<dyn Fn(&'static str)>,
     geoclue: RefCell<Option<gio::DBusProxy>>,
     geoclue_starting: Cell<bool>,
     // The monitor can stop while the process keeps running with its window
@@ -35,13 +36,16 @@ pub struct ThemeSchedule {
 }
 
 impl ThemeSchedule {
-    pub fn new(settings: &gio::Settings) -> Rc<Self> {
+    pub fn new(
+        settings: &gio::Settings,
+        run_commands: impl Fn(&'static str) + 'static,
+    ) -> Rc<Self> {
         let schedule = Rc::new(ThemeSchedule {
             settings: settings.clone(),
             interface_settings: RefCell::new(None),
             applied_scheme: RefCell::new(None),
             kde: kde::get_desktop() == "kde",
-            kde_tool: RefCell::new(None),
+            run_commands: Box::new(run_commands),
             geoclue: RefCell::new(None),
             geoclue_starting: Cell::new(false),
             timer: RefCell::new(None),
@@ -49,18 +53,7 @@ impl ThemeSchedule {
             stopped: Cell::new(false),
         });
 
-        if schedule.kde {
-            let tool = util::find_program("plasma-apply-lookandfeel")
-                .or_else(|| util::find_program("lookandfeeltool"));
-            if tool.is_none() {
-                glib::g_log!(
-                    glib::LogLevel::Warning,
-                    "No plasma-apply-lookandfeel, the theme schedule is off"
-                );
-                return schedule;
-            }
-            *schedule.kde_tool.borrow_mut() = tool;
-        } else {
+        if !schedule.kde {
             let schema = gio::SettingsSchemaSource::default()
                 .and_then(|source| source.lookup("org.gnome.desktop.interface", true));
             match schema {
@@ -149,50 +142,23 @@ impl ThemeSchedule {
     }
 
     // Plasma has its own automatic switch, which takes precedence. When it
-    // is off, apply the user's default light or dark global theme.
+    // is off, run the commands of the scheduled style. A global theme
+    // changes only when the user has a command for it.
     fn check_kde(&self, dark: bool) {
         if kde::is_kde_auto_switch_enabled() {
-            // Start over with a fresh theme once KDE's switch is off
+            // Start over once KDE's switch is off
             *self.applied_scheme.borrow_mut() = None;
             return;
         }
 
-        let target = kde::get_kde_default_look_and_feel(dark);
-        let Some(kde_tool) = self.kde_tool.borrow().clone() else {
-            return;
-        };
-        if target.is_empty() {
-            return;
-        }
         let scheme = if dark { "prefer-dark" } else { "default" };
-        if target == kde::get_kde_current_look_and_feel() {
-            // Already there, for example after a restart
-            *self.applied_scheme.borrow_mut() = Some(scheme);
-            return;
-        }
         // A manual switch stays until the schedule wants another style
         if *self.applied_scheme.borrow() == Some(scheme) {
             return;
         }
         *self.applied_scheme.borrow_mut() = Some(scheme);
-
-        match spawn::spawn_async(
-            &[&kde_tool, "-a", &target],
-            None,
-            glib::SpawnFlags::SEARCH_PATH,
-        ) {
-            Ok(_) => glib::g_log!(
-                glib::LogLevel::Message,
-                "Applying KDE global theme {}",
-                target
-            ),
-            Err(e) => glib::g_log!(
-                glib::LogLevel::Warning,
-                "Failed to apply KDE global theme {}: {}",
-                target,
-                e.message()
-            ),
-        }
+        // Skipped when the commands of this style already ran
+        (self.run_commands)(if dark { "dark" } else { "light" });
     }
 
     // GeoClue runs only for the sun schedule with the automatic location

@@ -33,6 +33,8 @@ mod imp {
         pub dark_handler: RefCell<Option<glib::SignalHandlerId>>,
         pub last_switch_time: Cell<i64>,
         pub quick_switches: Cell<i32>,
+        // The style whose commands ran last
+        pub last_theme: Cell<Option<&'static str>>,
     }
 
     #[glib::object_subclass]
@@ -197,29 +199,30 @@ impl Application {
             return;
         }
         *imp.hold.borrow_mut() = Some(self.hold());
+        imp.last_theme.set(None);
 
         let style_manager = adw::StyleManager::default();
         let handler = style_manager.connect_dark_notify(glib::clone!(
             #[weak(rename_to = obj)]
             self,
-            move |style_manager| {
-                obj.execute_monitored_commands(if style_manager.is_dark() {
-                    "dark"
-                } else {
-                    "light"
-                });
-            }
+            move |style_manager| obj.run_style_commands(style_theme(style_manager))
         ));
         *imp.dark_handler.borrow_mut() = Some(handler);
 
-        // Initial execution
-        self.execute_monitored_commands(if style_manager.is_dark() {
-            "dark"
-        } else {
-            "light"
+        // On KDE the schedule runs the scheduled style's commands right away.
+        // Running the current style's commands first as well would race them.
+        let weak = self.downgrade();
+        let schedule = ThemeSchedule::new(&self.settings(), move |theme| {
+            if let Some(obj) = weak.upgrade() {
+                obj.run_style_commands(theme);
+            }
         });
+        *imp.schedule.borrow_mut() = Some(schedule);
 
-        *imp.schedule.borrow_mut() = Some(ThemeSchedule::new(&self.settings()));
+        // Initial execution
+        if imp.last_theme.get().is_none() {
+            self.run_style_commands(style_theme(&style_manager));
+        }
     }
 
     // Without the hold the app exits once its last window closes
@@ -234,7 +237,20 @@ impl Application {
         imp.hold.take();
     }
 
-    fn execute_monitored_commands(&self, theme: &str) {
+    // On KDE the schedule runs a style's commands, and a color scheme among
+    // them then changes the style. Its commands must not run again for that.
+    fn run_style_commands(&self, theme: &'static str) {
+        let imp = self.imp();
+        if imp.last_theme.get() == Some(theme) {
+            return;
+        }
+        if self.execute_monitored_commands(theme) {
+            imp.last_theme.set(Some(theme));
+        }
+    }
+
+    // False when the loop guard skipped the commands
+    fn execute_monitored_commands(&self, theme: &str) -> bool {
         let imp = self.imp();
         let now = glib::monotonic_time();
         let last = imp.last_switch_time.get();
@@ -252,9 +268,18 @@ impl Application {
                 quick + 1,
                 theme
             );
-            return;
+            return false;
         }
         runner::execute_commands(theme);
+        true
+    }
+}
+
+fn style_theme(style_manager: &adw::StyleManager) -> &'static str {
+    if style_manager.is_dark() {
+        "dark"
+    } else {
+        "light"
     }
 }
 

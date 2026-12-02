@@ -88,8 +88,6 @@ impl PreferencesWindow {
         schedule_group.set_title(&gettext("Automatic Switching"));
         schedule_group.set_description(Some(&if kde_auto {
             gettext("KDE Plasma is set to switch global themes automatically. Turn that off to use this schedule.")
-        } else if kde {
-            gettext("Switch KDE's default light and dark global themes on a schedule. Needs background monitoring.")
         } else {
             gettext("Switch between light and dark style on a schedule. Needs background monitoring.")
         }));

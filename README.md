@@ -26,7 +26,7 @@ Switchcraft doesn't require FUSE to run, thanks to the [uruntime](https://github
   - GNOME: color scheme, accent color, icon, GTK, cursor and shell theme, wallpaper, Night Light.
   - KDE Plasma: global theme, color scheme, Plasma style, icon and cursor theme, wallpaper.
   - Any desktop: Kvantum theme, when Kvantum is installed.
-- **Automatic switching**: Switch between light and dark style at sunset and sunrise, or at custom times, in **Preferences → Automatic Switching**. Uses GeoClue for the location when allowed, else the system time zone. On KDE Plasma it switches the default light and dark global themes, unless Plasma's own automatic switching is enabled.
+- **Automatic switching**: Switch between light and dark style at sunset and sunrise, or at custom times, in **Preferences → Automatic Switching**. Uses GeoClue for the location when allowed, else the system time zone. On KDE Plasma it runs your light or dark commands, so the global theme changes only if you add a Global Theme command, and it stays off while Plasma's own automatic switching is enabled.
 - **Background monitor**: The **Monitor** switch in the header starts the background process and adds it to autostart. The window can stay closed, and edits apply on the next theme switch without a restart.
 - **Constants**: Define reusable variables once and reference them in commands as `$NAME` or `${NAME}`.
 - **Command management**: Add, edit, enable or disable and delete commands, with undo for deletes. Drag rows to reorder them and flip a command between light and dark with one toggle.
