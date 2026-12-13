@@ -95,6 +95,7 @@ impl MainWindow {
         self.add_action_handler("show-preferences", |win| win.on_show_preferences_action());
         self.add_action_handler("show-about", |win| win.on_show_about_action());
         self.add_action_handler("show-constants", |win| win.on_show_constants_action());
+        self.add_action_handler("show-sponsor", |win| win.on_show_sponsor_action());
 
         let add_button = gtk::Button::from_icon_name("list-add-symbolic");
         add_button.set_tooltip_text(Some(&gettext("Add Command")));
@@ -105,12 +106,20 @@ impl MainWindow {
         let menu_button = gtk::MenuButton::new();
         menu_button.set_icon_name("open-menu-symbolic");
         let menu = gio::Menu::new();
-        menu.append(Some(&gettext("Preferences")), Some("win.show-preferences"));
-        menu.append(Some(&gettext("Constants")), Some("win.show-constants"));
+        let support_section = gio::Menu::new();
+        support_section.append(
+            Some(&gettext("Support Switchcraft")),
+            Some("win.show-sponsor"),
+        );
+        menu.append_section(None, &support_section);
+        let main_section = gio::Menu::new();
+        main_section.append(Some(&gettext("Preferences")), Some("win.show-preferences"));
+        main_section.append(Some(&gettext("Constants")), Some("win.show-constants"));
         // app.shortcuts comes from Adw.Application and shortcuts-dialog.ui
-        menu.append(Some(&gettext("Keyboard Shortcuts")), Some("app.shortcuts"));
-        menu.append(Some(&gettext("About Switchcraft")), Some("win.show-about"));
-        menu.append(Some(&gettext("Quit")), Some("app.quit"));
+        main_section.append(Some(&gettext("Keyboard Shortcuts")), Some("app.shortcuts"));
+        main_section.append(Some(&gettext("About Switchcraft")), Some("win.show-about"));
+        main_section.append(Some(&gettext("Quit")), Some("app.quit"));
+        menu.append_section(None, &main_section);
         menu_button.set_menu_model(Some(&menu));
         header_bar.pack_end(&menu_button);
 
@@ -858,6 +867,91 @@ impl MainWindow {
         )];
         let credits: Vec<&str> = credits.iter().map(String::as_str).collect();
         dialog.add_credit_section(Some(&gettext("Credits")), &credits);
+
+        kwin_frames::present(self, |parent| dialog.present(parent));
+    }
+
+    fn on_show_sponsor_action(&self) {
+        let dialog = adw::Dialog::new();
+        // Header bar and the KWin title bar show it
+        dialog.set_title(&gettext("Support Switchcraft"));
+        dialog.set_content_width(360);
+        dialog.set_content_height(480);
+
+        let toolbar_view = adw::ToolbarView::new();
+        toolbar_view.add_top_bar(&adw::HeaderBar::new());
+
+        let content_box = gtk::Box::new(gtk::Orientation::Vertical, 16);
+        content_box.set_margin_top(24);
+        content_box.set_margin_bottom(24);
+        content_box.set_margin_start(24);
+        content_box.set_margin_end(24);
+        content_box.set_halign(gtk::Align::Center);
+        content_box.set_valign(gtk::Align::Center);
+
+        // Opens uri over the window that holds the button
+        let open_on_click = |button: &gtk::Button, uri: &'static str| {
+            button.connect_clicked(move |button| {
+                let window = button.root().and_downcast::<gtk::Window>();
+                gtk::UriLauncher::new(uri)
+                    .launch(window.as_ref(), gio::Cancellable::NONE, |_| {});
+            });
+        };
+
+        // QR code linking to Buy Me a Coffee
+        let qr_button = gtk::Button::new();
+        qr_button.add_css_class("flat");
+        qr_button.set_halign(gtk::Align::Center);
+        qr_button.set_tooltip_text(Some(&gettext("Buy Me a Coffee")));
+        let qr_image = gtk::Image::from_icon_name("qrcode-symbolic");
+        qr_image.set_pixel_size(160);
+        qr_button.set_child(Some(&qr_image));
+        open_on_click(&qr_button, "https://buymeacoffee.com/arnisk");
+        content_box.append(&qr_button);
+
+        let buttons_box = gtk::Box::new(gtk::Orientation::Vertical, 12);
+        buttons_box.set_homogeneous(true);
+        buttons_box.set_halign(gtk::Align::Center);
+        let links = [
+            (
+                "github-symbolic",
+                gettext("Sponsor Me ♡"),
+                gettext("Become a Sponsor on GitHub"),
+                "https://github.com/sponsors/kem-a",
+            ),
+            (
+                "starred-symbolic",
+                gettext("Star Switchcraft"),
+                gettext("Star Switchcraft on GitHub"),
+                "https://github.com/kem-a/switchcraft",
+            ),
+            (
+                "system-users-symbolic",
+                gettext("Contributors"),
+                gettext("View Contributors on GitHub"),
+                "https://github.com/kem-a/switchcraft/graphs/contributors",
+            ),
+        ];
+        for (i, (icon, label, tooltip, uri)) in links.into_iter().enumerate() {
+            let button = gtk::Button::new();
+            button.add_css_class("pill");
+            // Sponsor stands out
+            if i == 0 {
+                button.add_css_class("suggested-action");
+            }
+            button.set_tooltip_text(Some(&tooltip));
+            let button_content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+            button_content.set_halign(gtk::Align::Center);
+            button_content.append(&gtk::Image::from_icon_name(icon));
+            button_content.append(&gtk::Label::new(Some(&label)));
+            button.set_child(Some(&button_content));
+            open_on_click(&button, uri);
+            buttons_box.append(&button);
+        }
+        content_box.append(&buttons_box);
+
+        toolbar_view.set_content(Some(&content_box));
+        dialog.set_child(Some(&toolbar_view));
 
         kwin_frames::present(self, |parent| dialog.present(parent));
     }

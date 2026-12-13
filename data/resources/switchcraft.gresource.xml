@@ -7,5 +7,7 @@
     <file>kde.css</file>
     <file>kde-flat.css</file>
     <file alias="icons/scalable/apps/com.github.Switchcraft.svg">data/icons/com.github.Switchcraft.svg</file>
+    <file alias="icons/scalable/actions/github-symbolic.svg">data/icons/github-symbolic.svg</file>
+    <file alias="icons/scalable/actions/qrcode-symbolic.svg">data/icons/qrcode-symbolic.svg</file>
   </gresource>
 </gresources>
