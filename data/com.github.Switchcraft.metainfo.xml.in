@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>com.github.Switchcraft</id>
   <name>Switchcraft</name>
-  <developer id="com.github">
+  <developer id="com.github.kem-a">
     <name>Arnis Kemlers</name>
   </developer>
   <summary>Automate light and dark theme switching</summary>
@@ -19,15 +19,19 @@
   <screenshots>
     <screenshot type="default">
       <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1-Switchcraft-light.png</image>
+      <caption>Commands for the light and dark style</caption>
     </screenshot>
     <screenshot>
       <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/2-Switchcraft-light.png</image>
+      <caption>Editing a command and testing it</caption>
     </screenshot>
     <screenshot>
       <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/3-Switchcraft-dark.png</image>
+      <caption>Adding a command with a duplicate warning</caption>
     </screenshot>
     <screenshot>
       <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/4-Switchcraft-dark.png</image>
+      <caption>Preferences with switching from sunset to sunrise</caption>
     </screenshot>
   </screenshots>
   <provides>
@@ -37,7 +41,45 @@
     <category>Utility</category>
   </categories>
   <releases>
-    <release version="@VERSION@" date="2026-11-12">
+    <release version="3.1.0" date="2026-12-13">
+      <description>
+        <ul>
+          <li>Match the Plasma desktop on KDE: Plasma colors, Breeze buttons and switches, and KWin title bars. Can be turned off in Preferences</li>
+          <li>Fix KDE Plasma themes failing to apply</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.2" date="2026-12-01">
+      <description>
+        <ul>
+          <li>Add icons to preference rows</li>
+          <li>Add manual location option for the sun schedule</li>
+          <li>Use XDG data dirs instead of hardcoded /usr/share paths. Fixes issue where theme switch didn't work</li>
+          <li>Take over the bus name when a different version is running</li>
+          <li>Update translations</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.1" date="2026-11-29">
+      <description>
+        <ul>
+          <li>Use real XDG dirs when running inside AppManager sandbox</li>
+          <li>Correct AppStream metadata issues</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-11-26">
+      <description>
+        <p>Switchcraft has been rewritten to Rust.</p>
+        <ul>
+          <li>The background monitor now runs inside the app itself instead of as a separate process. Quitting the window leaves the monitor running, and it now also works where the AppImage can't use FUSE.</li>
+          <li>Import and export no longer need <code>zip</code> and <code>unzip</code> on the system.</li>
+          <li><code>json-glib</code> is no longer a dependency. Config files are read as strict JSON, so a hand-edited file with comments or single quotes is rejected.</li>
+          <li>Building from source now uses <code>cargo</code> with a <code>Makefile</code> instead of Meson. See the README for the new steps.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.0.0" date="2026-11-12">
       <description>
         <ul>
           <li>Built-in commands: pick a setting and a value from a list instead of typing a command</li>

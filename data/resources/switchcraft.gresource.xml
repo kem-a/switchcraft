@@ -4,6 +4,8 @@
     <file preprocess="xml-stripblanks">com.github.Switchcraft.metainfo.xml</file>
     <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
     <file>style.css</file>
+    <file>kde.css</file>
+    <file>kde-flat.css</file>
     <file alias="icons/scalable/apps/com.github.Switchcraft.svg">data/icons/com.github.Switchcraft.svg</file>
   </gresource>
 </gresources>

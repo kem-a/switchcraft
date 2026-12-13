@@ -9,7 +9,10 @@ use std::rc::Rc;
 
 use crate::config::{APP_ID, VERSION};
 use crate::i18n::gettext;
+use crate::kde;
+use crate::kwin_frames;
 use crate::monitor;
+use crate::plasma_look;
 use crate::runner;
 use crate::schedule::ThemeSchedule;
 use crate::store;
@@ -60,9 +63,10 @@ mod imp {
             }
 
             // A second launch shows the open window instead of a new one
-            let win = obj
-                .active_window()
-                .unwrap_or_else(|| MainWindow::new(&obj).upcast());
+            let win = obj.active_window().unwrap_or_else(|| {
+                obj.update_plasma_look();
+                MainWindow::new(&obj).upcast()
+            });
             win.present();
         }
 
@@ -174,6 +178,33 @@ impl Application {
 
     pub fn settings(&self) -> gio::Settings {
         self.imp().settings.get().unwrap().clone()
+    }
+
+    // Read when the main window opens, not once: KWin frames cannot be taken
+    // off open windows, and the monitor keeps the process running between
+    // windows
+    fn update_plasma_look(&self) {
+        let enabled = kde::get_desktop() == "kde" && self.settings().boolean("plasma-look");
+        plasma_look::set_enabled(enabled);
+        if !kwin_frames::set_enabled(enabled) {
+            return;
+        }
+        // libadwaita's own app.shortcuts presents its dialog as a sheet
+        let action = gio::SimpleAction::new("shortcuts", None);
+        action.connect_activate(glib::clone!(
+            #[weak(rename_to = obj)]
+            self,
+            move |_, _| {
+                let Some(window) = obj.active_window() else {
+                    return;
+                };
+                let builder =
+                    gtk::Builder::from_resource("/com/github/Switchcraft/shortcuts-dialog.ui");
+                let dialog: adw::Dialog = builder.object("shortcuts_dialog").unwrap();
+                kwin_frames::present(&window, |parent| dialog.present(parent));
+            }
+        ));
+        self.add_action(&action);
     }
 
     pub fn get_monitoring_enabled(&self) -> bool {

@@ -9,6 +9,7 @@ use crate::bundle;
 use crate::config::APP_ID;
 use crate::i18n::{gettext, i18n_f};
 use crate::kde;
+use crate::kwin_frames;
 use crate::schedule;
 use crate::window::MainWindow;
 
@@ -199,6 +200,22 @@ impl PreferencesWindow {
             );
         }
         self.update_schedule_rows();
+
+        if kde {
+            let appearance_group = adw::PreferencesGroup::new();
+            appearance_group.set_title(&gettext("Appearance"));
+            general_page.add(&appearance_group);
+
+            let plasma_look_row = adw::SwitchRow::new();
+            plasma_look_row.set_title(&gettext("Plasma Look"));
+            plasma_look_row.set_subtitle(&gettext(
+                "Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart.",
+            ));
+            plasma_look_row
+                .add_prefix(&gtk::Image::from_icon_name("applications-graphics-symbolic"));
+            settings.bind("plasma-look", &plasma_look_row, "active").build();
+            appearance_group.add(&plasma_look_row);
+        }
 
         let bundle_group = adw::PreferencesGroup::new();
         bundle_group.set_title(&gettext("Configuration"));
@@ -511,19 +528,18 @@ impl PreferencesWindow {
         dialog.set_default_response(Some("cancel"));
         dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
 
-        dialog.choose(
-            Some(self.main_window()),
-            gio::Cancellable::NONE,
-            glib::clone!(
-                #[weak(rename_to = obj)]
-                self,
-                move |response_id| {
-                    if response_id == "delete" {
-                        obj.delete_configuration_files();
-                    }
+        let on_response = glib::clone!(
+            #[weak(rename_to = obj)]
+            self,
+            move |response_id: glib::GString| {
+                if response_id == "delete" {
+                    obj.delete_configuration_files();
                 }
-            ),
+            }
         );
+        kwin_frames::present(self.main_window(), |parent| {
+            dialog.choose(parent, gio::Cancellable::NONE, on_response)
+        });
     }
 
     fn delete_configuration_files(&self) {

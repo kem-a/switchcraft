@@ -12,6 +12,7 @@ use crate::builtins;
 use crate::command_dialog::CommandDialog;
 use crate::constants_window::ConstantsWindow;
 use crate::i18n::gettext;
+use crate::kwin_frames;
 use crate::preferences::PreferencesWindow;
 use crate::store::{self, CommandEntry, Commands};
 use crate::util;
@@ -537,7 +538,7 @@ impl MainWindow {
                 }
             }
         ));
-        dialog.present(Some(self));
+        kwin_frames::present(self, |parent| dialog.present(parent));
     }
 
     fn save_command(
@@ -839,14 +840,15 @@ impl MainWindow {
             .get_or_insert_with(|| PreferencesWindow::new(self))
             .clone();
 
-        preferences_window.present(Some(self));
+        kwin_frames::present(self, |parent| preferences_window.present(parent));
     }
 
     fn on_show_about_action(&self) {
         let dialog = adw::AboutDialog::from_appdata(
             "/com/github/Switchcraft/com.github.Switchcraft.metainfo.xml",
-            Some("com.github"),
+            Some(crate::config::VERSION),
         );
+        dialog.set_version(crate::config::VERSION);
         // Found in the GResource icons folder, also when run from source
         dialog.set_application_icon("com.github.Switchcraft");
 
@@ -857,7 +859,7 @@ impl MainWindow {
         let credits: Vec<&str> = credits.iter().map(String::as_str).collect();
         dialog.add_credit_section(Some(&gettext("Credits")), &credits);
 
-        dialog.present(Some(self));
+        kwin_frames::present(self, |parent| dialog.present(parent));
     }
 
     fn on_show_constants_action(&self) {
