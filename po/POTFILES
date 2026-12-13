@@ -13,4 +13,3 @@ src/window.rs
 
 data/resources/shortcuts-dialog.ui
 data/com.github.Switchcraft.gschema.xml
-data/com.github.Switchcraft.metainfo.xml.in

@@ -1,6 +1,6 @@
 [package]
 name = "switchcraft"
-version = "3.0.3"
+version = "3.1.0"
 edition = "2024"
 rust-version = "1.92"
 description = "Make the whole desktop follow the light/dark style"
@@ -17,7 +17,9 @@ serde_json = { version = "1", features = ["preserve_order"] }
 zip ={ version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 
 [build-dependencies]
+cc = "1"
 glib-build-tools = "0.22"
+pkg-config = "0.3"
 
 [profile.release]
 lto = true

@@ -47,5 +47,10 @@
       <summary>Manual location</summary>
       <description>Latitude and longitude entered by the user, used when location-mode is manual. Out of range values mean none is set, and the system time zone gives the location.</description>
     </key>
+    <key name="plasma-look" type="b">
+      <default>true</default>
+      <summary>Match the Plasma desktop</summary>
+      <description>On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and KWin title bars. Read when the main window opens.</description>
+    </key>
   </schema>
 </schemalist>

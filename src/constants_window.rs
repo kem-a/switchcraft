@@ -6,6 +6,7 @@ use gtk::{gio, glib, pango};
 use std::cell::{OnceCell, RefCell};
 
 use crate::i18n::gettext;
+use crate::kwin_frames;
 use crate::store;
 use crate::util::{self, StrTable};
 
@@ -308,22 +309,21 @@ impl ConstantsWindow {
 
         dialog.set_extra_child(Some(&form_box));
         let existing_name = existing_name.to_string();
-        dialog.clone().choose(
-            Some(self),
-            gio::Cancellable::NONE,
-            glib::clone!(
-                #[weak(rename_to = window)]
-                self,
-                move |response_id| {
-                    window.on_constant_dialog_response(
-                        &response_id,
-                        &existing_name,
-                        &name_entry,
-                        &value_entry,
-                    );
-                }
-            ),
+        let on_response = glib::clone!(
+            #[weak(rename_to = window)]
+            self,
+            move |response_id: glib::GString| {
+                window.on_constant_dialog_response(
+                    &response_id,
+                    &existing_name,
+                    &name_entry,
+                    &value_entry,
+                );
+            }
         );
+        kwin_frames::present(self, |parent| {
+            dialog.clone().choose(parent, gio::Cancellable::NONE, on_response)
+        });
     }
 
     fn on_constant_dialog_response(
