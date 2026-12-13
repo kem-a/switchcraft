@@ -13,8 +13,11 @@
     <p>It can also switch the style for you at sunset and sunrise or at custom times.</p>
   </description>
   <launchable type="desktop-id">com.github.Switchcraft.desktop</launchable>
+  <icon type="remote" width="512" height="512">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/icons/com.github.Switchcraft.png</icon>
   <url type="homepage">https://github.com/kem-a/switchcraft</url>
   <url type="bugtracker">https://github.com/kem-a/switchcraft/issues</url>
+  <url type="faq">https://github.com/kem-a/switchcraft/discussions/categories/q-a</url>
+  <url type="donation">https://github.com/sponsors/kem-a</url>
   <url type="contribute">https://github.com/kem-a/switchcraft/graphs/contributors</url>
   <screenshots>
     <screenshot type="default">
@@ -40,6 +43,18 @@
   <categories>
     <category>Utility</category>
   </categories>
+  <keywords>
+    <keyword>theme</keyword>
+    <keyword>dark</keyword>
+    <keyword>light</keyword>
+    <keyword>switch</keyword>
+    <keyword>schedule</keyword>
+    <keyword>commands</keyword>
+    <keyword>GTK</keyword>
+    <keyword>GNOME</keyword>
+    <keyword>KDE</keyword>
+    <keyword>Plasma</keyword>
+  </keywords>
   <releases>
     <release version="3.1.0" date="2026-12-13">
       <description>
