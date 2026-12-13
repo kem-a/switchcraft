@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-12-01 10:05+0200\n"
+"POT-Creation-Date: 2026-12-13 18:25+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -16,72 +16,72 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/application.rs:135
+#: src/application.rs:141
 msgid "Show version information"
 msgstr "Нұсқа туралы ақпаратты көрсету"
 
-#: src/application.rs:143
+#: src/application.rs:149
 msgid "Run in background for theme monitoring"
 msgstr "Тақырыпты бақылау үшін фондық режимде іске қосыңыз"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:375
 msgid "Color Scheme"
 msgstr "Түс схемасы"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:376
 msgid "Accent Color"
 msgstr "Акцент түсі"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:377
 msgid "Icon Theme"
 msgstr "Таңбашалар темасы"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:378
 msgid "GTK Theme"
 msgstr "GTK темасы"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:379
 msgid "Cursor Theme"
 msgstr "Курсор темасы"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:380
 msgid "Shell Theme"
 msgstr "Shell темасы"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:381
 msgid "Wallpaper"
 msgstr "Тұсқағаз"
 
-#: src/builtins.rs:384
+#: src/builtins.rs:382
 msgid "Night Light"
 msgstr "Түнгі жарық"
 
-#: src/builtins.rs:385
+#: src/builtins.rs:383
 msgid "Global Theme"
 msgstr "Ғаламдық тема"
 
-#: src/builtins.rs:386
+#: src/builtins.rs:384
 msgid "Plasma Style"
 msgstr "Плазма стилі"
 
-#: src/builtins.rs:387
+#: src/builtins.rs:385
 msgid "Kvantum Theme"
 msgstr "Kvantum темасы"
 
-#: src/builtins.rs:437
+#: src/builtins.rs:435
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "Ашық стильге ауысады және қараңғы режимде цикл болады"
 
-#: src/builtins.rs:440
+#: src/builtins.rs:438
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "Қараңғы стильге ауысады және жарық режимінде цикл болады"
 
-#: src/builtins.rs:462
+#: src/builtins.rs:460
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s осы режимде әлдеқашан орнатылған"
 
-#: src/builtins.rs:469
+#: src/builtins.rs:467
 msgid "This command is already in this mode"
 msgstr "Бұл пәрмен қазірдің өзінде осы режимде"
 
@@ -220,15 +220,15 @@ msgstr "Команда сәтті болды"
 msgid "Select Wallpaper"
 msgstr "Тұсқағазды таңдау"
 
-#: src/constants_window.rs:47
+#: src/constants_window.rs:48
 msgid "Constants"
 msgstr "Тұрақтылар"
 
-#: src/constants_window.rs:68 src/constants_window.rs:226
+#: src/constants_window.rs:69 src/constants_window.rs:227
 msgid "Add Constant"
 msgstr "Тұрақты қосу"
 
-#: src/constants_window.rs:86
+#: src/constants_window.rs:87
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
@@ -237,39 +237,39 @@ msgstr ""
 "Пәрмендеріңізде қолданылатын тұрақты мәндерді анықтаңыз. Оларға $NAME немесе "
 "${NAME} сілтеме жасаңыз."
 
-#: src/constants_window.rs:106
+#: src/constants_window.rs:107
 msgid "No Constants"
 msgstr "Тұрақтылар жоқ"
 
-#: src/constants_window.rs:107
+#: src/constants_window.rs:108
 msgid "Click the '+' button to define a constant."
 msgstr "Тұрақтыны анықтау үшін '+' түймесін басыңыз."
 
-#: src/constants_window.rs:183
+#: src/constants_window.rs:184
 msgid "Edit constant"
 msgstr "Тұрақтыны өңдеу"
 
-#: src/constants_window.rs:195
+#: src/constants_window.rs:196
 msgid "Remove constant"
 msgstr "Тұрақтыны алып тастаңыз"
 
-#: src/constants_window.rs:224
+#: src/constants_window.rs:225
 msgid "Edit Constant"
 msgstr "Тұрақтыны өңдеу"
 
-#: src/constants_window.rs:231
+#: src/constants_window.rs:232
 msgid "Define a constant name and value."
 msgstr "Тұрақты атау мен мәнді анықтаңыз."
 
-#: src/constants_window.rs:257
+#: src/constants_window.rs:258
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "Тұрақты атауы (мысалы, D2DL_SCHEMA)"
 
-#: src/constants_window.rs:267
+#: src/constants_window.rs:268
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "Мән (мысалы, org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:276
+#: src/constants_window.rs:277
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -286,15 +286,15 @@ msgstr "Switchcraft мониторы"
 msgid "Monitor theme changes and run commands"
 msgstr "Тақырып өзгерістерін бақылаңыз және пәрмендерді іске қосыңыз"
 
-#: src/preferences.rs:59
+#: src/preferences.rs:60
 msgid "Preferences"
 msgstr "Баптаулар"
 
-#: src/preferences.rs:88
+#: src/preferences.rs:89
 msgid "Automatic Switching"
 msgstr "Автоматты ауысу"
 
-#: src/preferences.rs:90
+#: src/preferences.rs:91
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -302,15 +302,7 @@ msgstr ""
 "KDE Plasma жаһандық тақырыптарды автоматты түрде ауыстыратын етіп "
 "орнатылған. Осы кестені пайдалану үшін оны өшіріңіз."
 
-#: src/preferences.rs:92
-msgid ""
-"Switch KDE's default light and dark global themes on a schedule. Needs "
-"background monitoring."
-msgstr ""
-"KDE әдепкі ашық және қараңғы жаһандық тақырыптарын кесте бойынша "
-"ауыстырыңыз. Фондық бақылау қажет."
-
-#: src/preferences.rs:94
+#: src/preferences.rs:93
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
@@ -318,11 +310,11 @@ msgstr ""
 "Кесте бойынша ашық және қараңғы стиль арасында ауысыңыз. Фондық бақылау "
 "қажет."
 
-#: src/preferences.rs:101
+#: src/preferences.rs:100
 msgid "Automatic Switching Is Set in KDE"
 msgstr "Автоматты ауыстыру KDE-де орнатылған"
 
-#: src/preferences.rs:103
+#: src/preferences.rs:102
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
@@ -330,178 +322,191 @@ msgstr ""
 "Осы кестені пайдалану үшін Жүйе параметрлерінде «Түнгі қараңғы режимге "
 "ауысу» опциясын өшіріңіз."
 
-#: src/preferences.rs:110
+#: src/preferences.rs:109
 msgid "Open Settings"
 msgstr "Параметрлерді ашыңыз"
 
-#: src/preferences.rs:123
+#: src/preferences.rs:122
 msgid "Schedule"
 msgstr "Кесте"
 
-#: src/preferences.rs:126
+#: src/preferences.rs:125
 msgid "Off"
 msgstr "Өшірулі"
 
-#: src/preferences.rs:127
+#: src/preferences.rs:126
 msgid "Sunset to Sunrise"
 msgstr "Күн батуынан күн шығуына дейін"
 
-#: src/preferences.rs:128
+#: src/preferences.rs:127
 msgid "Custom Times"
 msgstr "Арнаулы уақыттар"
 
-#: src/preferences.rs:148
+#: src/preferences.rs:147
 msgid "Location"
 msgstr "Орналасқан жер"
 
-#: src/preferences.rs:151
+#: src/preferences.rs:150
 msgid "Automatic"
 msgstr "Автоматты"
 
-#: src/preferences.rs:152
+#: src/preferences.rs:151
 msgid "Manual"
 msgstr "Қолмен"
 
-#: src/preferences.rs:167
+#: src/preferences.rs:166
 msgid "Latitude"
 msgstr "Ендік"
 
-#: src/preferences.rs:168
+#: src/preferences.rs:167
 msgid "Longitude"
 msgstr "Бойлық"
 
-#: src/preferences.rs:175
+#: src/preferences.rs:174
 msgid "Light From"
 msgstr "Жарық басталады"
 
-#: src/preferences.rs:176
+#: src/preferences.rs:175
 msgid "Dark From"
 msgstr "Қараңғы басталады"
 
 #: src/preferences.rs:206
+msgid "Appearance"
+msgstr ""
+
+#: src/preferences.rs:210
+msgid "Plasma Look"
+msgstr ""
+
+#: src/preferences.rs:212
+msgid ""
+"Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart."
+msgstr ""
+
+#: src/preferences.rs:221
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: src/preferences.rs:208
+#: src/preferences.rs:223
 msgid "Import or export commands and constants together as a zip archive."
 msgstr ""
 "Командалар мен тұрақтыларды бірге zip мұрағаты ретінде импорттаңыз немесе "
 "экспорттаңыз."
 
-#: src/preferences.rs:213 src/preferences.rs:436
+#: src/preferences.rs:228 src/preferences.rs:451
 msgid "Import Configuration"
 msgstr "Конфигурацияны импорттау"
 
-#: src/preferences.rs:216
+#: src/preferences.rs:231
 msgid "Replace local commands and constants from a zip file."
 msgstr "Zip файлынан жергілікті пәрмендер мен тұрақты мәндерді ауыстырыңыз."
 
-#: src/preferences.rs:219
+#: src/preferences.rs:234
 msgid "Import"
 msgstr "Импорттау"
 
-#: src/preferences.rs:230 src/preferences.rs:471
+#: src/preferences.rs:245 src/preferences.rs:486
 msgid "Export Configuration"
 msgstr "Конфигурацияны экспорттау"
 
-#: src/preferences.rs:232
+#: src/preferences.rs:247
 msgid "Save commands and constants into a zip file."
 msgstr "Командалар мен тұрақты мәндерді zip файлына сақтаңыз."
 
-#: src/preferences.rs:234
+#: src/preferences.rs:249
 msgid "Export"
 msgstr "Экспорттау"
 
-#: src/preferences.rs:245
+#: src/preferences.rs:260
 msgid "Danger Zone"
 msgstr "Қауіпті аймақ"
 
-#: src/preferences.rs:247
+#: src/preferences.rs:262
 msgid "Remove all saved commands and constants from this device."
 msgstr ""
 "Осы құрылғыдан барлық сақталған пәрмендер мен тұрақты мәндерді жойыңыз."
 
-#: src/preferences.rs:252
+#: src/preferences.rs:267
 msgid "Delete All Configuration"
 msgstr "Барлық конфигурацияны жою"
 
-#: src/preferences.rs:255
+#: src/preferences.rs:270
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr ""
 "commands.json және constants.json жояды. Бұл әрекетті қайтару мүмкін емес."
 
-#: src/preferences.rs:338
+#: src/preferences.rs:353
 msgid "Location unknown"
 msgstr "Орналасқан жері белгісіз"
 
-#: src/preferences.rs:344
+#: src/preferences.rs:359
 msgid "The sun stays down today"
 msgstr "Бүгін күн шықпайды"
 
-#: src/preferences.rs:347
+#: src/preferences.rs:362
 msgid "The sun stays up today"
 msgstr "Бүгін күн батпайды"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:368
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "Күннің шығуы %s, күннің батуы %s"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:375
 msgid "Could not open System Settings"
 msgstr "Жүйе параметрлерін ашу мүмкін болмады"
 
-#: src/preferences.rs:369
+#: src/preferences.rs:384
 msgid "Hour"
 msgstr "Сағат"
 
-#: src/preferences.rs:370
+#: src/preferences.rs:385
 msgid "Minute"
 msgstr "Минут"
 
-#: src/preferences.rs:453
+#: src/preferences.rs:468
 msgid "Configuration imported"
 msgstr "Конфигурация импортталды"
 
-#: src/preferences.rs:463
+#: src/preferences.rs:478
 #, c-format
 msgid "Import failed: %s"
 msgstr "Импорттау орындалмады: %s"
 
-#: src/preferences.rs:488
+#: src/preferences.rs:503
 msgid "Configuration exported"
 msgstr "Конфигурация экспортталды"
 
-#: src/preferences.rs:498
+#: src/preferences.rs:513
 #, c-format
 msgid "Export failed: %s"
 msgstr "Экспорттау сәтсіз аяқталды: %s"
 
-#: src/preferences.rs:506
+#: src/preferences.rs:521
 msgid "Delete all configuration?"
 msgstr "Барлық конфигурация жойылсын ба?"
 
-#: src/preferences.rs:508
+#: src/preferences.rs:523
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr ""
 "Бұл әрбір пәрменді және тұрақтыны жояды. Бұл әрекетті қайтару мүмкін емес."
 
-#: src/preferences.rs:537
+#: src/preferences.rs:551
 msgid "Configuration deleted"
 msgstr "Конфигурация жойылды"
 
-#: src/preferences.rs:542
+#: src/preferences.rs:556
 #, c-format
 msgid "Delete failed: %s"
 msgstr "Жою сәтсіз аяқталды: %s"
 
-#: src/runner.rs:122
+#: src/runner.rs:134
 #, c-format
 msgid "Exited with code %d"
 msgstr "%d коды арқылы шықты"
 
-#: src/runner.rs:128
+#: src/runner.rs:140
 #, c-format
 msgid "Killed by signal %d"
 msgstr "%d сигналымен өлтірілді"
@@ -514,82 +519,110 @@ msgstr "Ашық"
 msgid "Dark"
 msgstr "Қараңғы"
 
-#: src/window.rs:110
+#: src/window.rs:111 src/window.rs:877
+msgid "Support Switchcraft"
+msgstr ""
+
+#: src/window.rs:119
 msgid "Keyboard Shortcuts"
 msgstr "Пернетақта жарлықтары"
 
-#: src/window.rs:111
+#: src/window.rs:120
 msgid "About Switchcraft"
 msgstr "Switchcraft туралы"
 
-#: src/window.rs:112
+#: src/window.rs:121
 msgid "Quit"
 msgstr "Шығу"
 
-#: src/window.rs:121
+#: src/window.rs:131
 msgid "Run the background process that reacts to theme changes."
 msgstr "Тақырып өзгерістеріне жауап беретін фондық процесті іске қосыңыз."
 
-#: src/window.rs:123 src/window.rs:131
+#: src/window.rs:133 src/window.rs:141
 msgid "Monitor"
 msgstr "Монитор"
 
-#: src/window.rs:137
+#: src/window.rs:147
 msgid "No Commands"
 msgstr "Командалар жоқ"
 
-#: src/window.rs:139
+#: src/window.rs:149
 msgid ""
 "Use the '+' button in the header bar or press (Ctrl+N) to add a command."
 msgstr ""
 "Пәрменді қосу үшін тақырып жолағындағы '+' түймесін пайдаланыңыз немесе "
 "(Ctrl+N) пернелер тіркесімін басыңыз."
 
-#: src/window.rs:182
+#: src/window.rs:192
 msgid "Commands"
 msgstr "Командалар"
 
-#: src/window.rs:183
+#: src/window.rs:193
 msgid "Active commands that will run when their theme matches."
 msgstr "Тақырыптары сәйкес келген кезде іске қосылатын белсенді пәрмендер."
 
-#: src/window.rs:188
+#: src/window.rs:198
 msgid "Disabled"
 msgstr "Сөндірулі"
 
-#: src/window.rs:189
+#: src/window.rs:199
 msgid "Saved commands that are currently turned off."
 msgstr "Қазіргі уақытта өшірілген сақталған пәрмендер."
 
-#: src/window.rs:371
+#: src/window.rs:381
 msgid "Duplicate"
 msgstr "Қосарлау"
 
-#: src/window.rs:384
+#: src/window.rs:394
 msgid "Drag to reorder"
 msgstr "Қайта реттеу үшін сүйреңіз"
 
-#: src/window.rs:796
+#: src/window.rs:806
 msgid "Command deleted"
 msgstr "Пәрмен жойылды"
 
-#: src/window.rs:797
+#: src/window.rs:807
 msgid "Undo"
 msgstr "Болдырмау"
 
-#: src/window.rs:855
+#: src/window.rs:866 src/window.rs:930
 msgid "Contributors"
 msgstr "Үлес қосушылар"
 
-#: src/window.rs:858
+#: src/window.rs:869
 msgid "Credits"
 msgstr "Алғыс"
 
-#: src/window.rs:911
+#: src/window.rs:905
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: src/window.rs:918
+msgid "Sponsor Me ♡"
+msgstr ""
+
+#: src/window.rs:919
+msgid "Become a Sponsor on GitHub"
+msgstr ""
+
+#: src/window.rs:924
+msgid "Star Switchcraft"
+msgstr ""
+
+#: src/window.rs:925
+msgid "Star Switchcraft on GitHub"
+msgstr ""
+
+#: src/window.rs:931
+msgid "View Contributors on GitHub"
+msgstr ""
+
+#: src/window.rs:1007
 msgid "Background monitoring is now active"
 msgstr "Фондық бақылау қазір белсенді"
 
-#: src/window.rs:913
+#: src/window.rs:1009
 msgid "Background monitoring is now inactive"
 msgstr "Фондық бақылау енді белсенді емес"
 
@@ -690,67 +723,75 @@ msgstr ""
 "қолданылады. Ауқымнан тыс мәндер ешқайсысы орнатылмағанын білдіреді, ал "
 "орналасқан жерді жүйенің уақыт белдеуі береді."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:4
-msgid "Switchcraft"
-msgstr "Switchcraft"
+#: data/com.github.Switchcraft.gschema.xml:52
+msgid "Match the Plasma desktop"
+msgstr ""
 
-#: data/com.github.Switchcraft.metainfo.xml.in:6
-msgid "Arnis Kemlers"
-msgstr "Arnis Kemlers"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:8
-msgid "Automate light and dark theme switching"
-msgstr "Ашық және қараңғы тақырыпты ауыстыруды автоматтандыру"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:12
+#: data/com.github.Switchcraft.gschema.xml:53
 msgid ""
-"Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
-"every switch it runs your shell commands and applies per-theme settings such "
-"as the wallpaper, icon, GTK and Kvantum themes. Applications that do not "
-"follow the system style stay in sync."
+"On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and "
+"KWin title bars. Read when the main window opens."
 msgstr ""
-"Switchcraft GNOME және KDE Plasma ашық және қараңғы стиліне ілеседі. Әр "
-"ауысқан сайын ол сіздің қабық пәрмендеріңізді іске қосады және тұсқағаз, "
-"таңбаша, GTK және Kvantum тақырыптары сияқты әр тақырыпқа арналған "
-"параметрлерді қолданады. Осылайша жүйе стиліне ілеспейтін қолданбалар да "
-"үйлесімді болып қалады."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
-msgid ""
-"It can also switch the style for you at sunset and sunrise or at custom "
-"times."
-msgstr ""
-"Сондай-ақ ол стильді күн батқанда және күн шыққанда немесе арнаулы "
-"уақыттарда өзі ауыстыра алады."
+#~ msgid ""
+#~ "Switch KDE's default light and dark global themes on a schedule. Needs "
+#~ "background monitoring."
+#~ msgstr ""
+#~ "KDE әдепкі ашық және қараңғы жаһандық тақырыптарын кесте бойынша "
+#~ "ауыстырыңыз. Фондық бақылау қажет."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
-msgid ""
-"Built-in commands: pick a setting and a value from a list instead of typing "
-"a command"
-msgstr ""
-"Кірістірілген пәрмендер: пәрменді терудің орнына тізімнен параметр мен мәнді "
-"таңдаңыз"
+#~ msgid "Switchcraft"
+#~ msgstr "Switchcraft"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
-msgid "KDE Plasma and Kvantum support"
-msgstr "KDE Plasma және Kvantum қолдауы"
+#~ msgid "Arnis Kemlers"
+#~ msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
-msgid "Automatic switching at sunset and sunrise or at custom times"
-msgstr ""
-"Күн батқанда және күн шыққанда немесе арнаулы уақыттарда автоматты ауыстыру"
+#~ msgid "Automate light and dark theme switching"
+#~ msgstr "Ашық және қараңғы тақырыпты ауыстыруды автоматтандыру"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:46
-msgid ""
-"Redesigned command list with drag-and-drop reordering, command testing and "
-"undo"
-msgstr ""
-"Сүйреп апару арқылы қайта реттеу, пәрмендерді сынау және болдырмау "
-"мүмкіндігі бар жаңартылған пәрмендер тізімі"
+#~ msgid ""
+#~ "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
+#~ "every switch it runs your shell commands and applies per-theme settings "
+#~ "such as the wallpaper, icon, GTK and Kvantum themes. Applications that do "
+#~ "not follow the system style stay in sync."
+#~ msgstr ""
+#~ "Switchcraft GNOME және KDE Plasma ашық және қараңғы стиліне ілеседі. Әр "
+#~ "ауысқан сайын ол сіздің қабық пәрмендеріңізді іске қосады және тұсқағаз, "
+#~ "таңбаша, GTK және Kvantum тақырыптары сияқты әр тақырыпқа арналған "
+#~ "параметрлерді қолданады. Осылайша жүйе стиліне ілеспейтін қолданбалар да "
+#~ "үйлесімді болып қалады."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:47
-msgid "Translated into 22 languages"
-msgstr "22 тілге аударылған"
+#~ msgid ""
+#~ "It can also switch the style for you at sunset and sunrise or at custom "
+#~ "times."
+#~ msgstr ""
+#~ "Сондай-ақ ол стильді күн батқанда және күн шыққанда немесе арнаулы "
+#~ "уақыттарда өзі ауыстыра алады."
+
+#~ msgid ""
+#~ "Built-in commands: pick a setting and a value from a list instead of "
+#~ "typing a command"
+#~ msgstr ""
+#~ "Кірістірілген пәрмендер: пәрменді терудің орнына тізімнен параметр мен "
+#~ "мәнді таңдаңыз"
+
+#~ msgid "KDE Plasma and Kvantum support"
+#~ msgstr "KDE Plasma және Kvantum қолдауы"
+
+#~ msgid "Automatic switching at sunset and sunrise or at custom times"
+#~ msgstr ""
+#~ "Күн батқанда және күн шыққанда немесе арнаулы уақыттарда автоматты "
+#~ "ауыстыру"
+
+#~ msgid ""
+#~ "Redesigned command list with drag-and-drop reordering, command testing "
+#~ "and undo"
+#~ msgstr ""
+#~ "Сүйреп апару арқылы қайта реттеу, пәрмендерді сынау және болдырмау "
+#~ "мүмкіндігі бар жаңартылған пәрмендер тізімі"
+
+#~ msgid "Translated into 22 languages"
+#~ msgstr "22 тілге аударылған"
 
 #~ msgid "The 'zip' command is required to export."
 #~ msgstr "Экспорттау үшін «zip» пәрмені қажет."

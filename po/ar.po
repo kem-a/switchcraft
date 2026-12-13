@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-12-01 10:05+0200\n"
+"POT-Creation-Date: 2026-12-13 18:25+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -16,72 +16,72 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/application.rs:135
+#: src/application.rs:141
 msgid "Show version information"
 msgstr "إظهار معلومات الإصدار"
 
-#: src/application.rs:143
+#: src/application.rs:149
 msgid "Run in background for theme monitoring"
 msgstr "تشغيل في الخلفية لمراقبة السمات"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:375
 msgid "Color Scheme"
 msgstr "مخطّط الألوان"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:376
 msgid "Accent Color"
 msgstr "لون مميز"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:377
 msgid "Icon Theme"
 msgstr "سِمة الأيقونات"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:378
 msgid "GTK Theme"
 msgstr "سمة GTK"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:379
 msgid "Cursor Theme"
 msgstr "سِمة المؤشر"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:380
 msgid "Shell Theme"
 msgstr "سمة Shell"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:381
 msgid "Wallpaper"
 msgstr "صورة خلفية"
 
-#: src/builtins.rs:384
+#: src/builtins.rs:382
 msgid "Night Light"
 msgstr "الإضاءة الليلية"
 
-#: src/builtins.rs:385
+#: src/builtins.rs:383
 msgid "Global Theme"
 msgstr "السمة العامة"
 
-#: src/builtins.rs:386
+#: src/builtins.rs:384
 msgid "Plasma Style"
 msgstr "نمط بلازما"
 
-#: src/builtins.rs:387
+#: src/builtins.rs:385
 msgid "Kvantum Theme"
 msgstr "سمة Kvantum"
 
-#: src/builtins.rs:437
+#: src/builtins.rs:435
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "يتحول إلى النمط الفاتح وسيتكرر في الوضع الداكن"
 
-#: src/builtins.rs:440
+#: src/builtins.rs:438
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "يتحول إلى النمط الداكن وسيتكرر في الوضع الفاتح"
 
-#: src/builtins.rs:462
+#: src/builtins.rs:460
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "تم تعيين %s بالفعل في هذا الوضع"
 
-#: src/builtins.rs:469
+#: src/builtins.rs:467
 msgid "This command is already in this mode"
 msgstr "هذا الأمر موجود بالفعل في هذا الوضع"
 
@@ -220,54 +220,54 @@ msgstr "نجح الأمر"
 msgid "Select Wallpaper"
 msgstr "اختيار خلفية"
 
-#: src/constants_window.rs:47
+#: src/constants_window.rs:48
 msgid "Constants"
 msgstr "ثوابت"
 
-#: src/constants_window.rs:68 src/constants_window.rs:226
+#: src/constants_window.rs:69 src/constants_window.rs:227
 msgid "Add Constant"
 msgstr "إضافة ثابت"
 
-#: src/constants_window.rs:86
+#: src/constants_window.rs:87
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
 "{NAME}."
 msgstr "حدّد الثوابت لاستخدامها في أوامرك. أشر إليها باستخدام $NAME أو ${NAME}."
 
-#: src/constants_window.rs:106
+#: src/constants_window.rs:107
 msgid "No Constants"
 msgstr "لا توجد ثوابت"
 
-#: src/constants_window.rs:107
+#: src/constants_window.rs:108
 msgid "Click the '+' button to define a constant."
 msgstr "انقر فوق الزر '+' لتحديد ثابت."
 
-#: src/constants_window.rs:183
+#: src/constants_window.rs:184
 msgid "Edit constant"
 msgstr "تحرير ثابت"
 
-#: src/constants_window.rs:195
+#: src/constants_window.rs:196
 msgid "Remove constant"
 msgstr "إزالة الثابت"
 
-#: src/constants_window.rs:224
+#: src/constants_window.rs:225
 msgid "Edit Constant"
 msgstr "تحرير ثابت"
 
-#: src/constants_window.rs:231
+#: src/constants_window.rs:232
 msgid "Define a constant name and value."
 msgstr "تحديد اسم وقيمة ثابتة."
 
-#: src/constants_window.rs:257
+#: src/constants_window.rs:258
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "اسم الثابت (مثال، D2DL_SCHEMA)"
 
-#: src/constants_window.rs:267
+#: src/constants_window.rs:268
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "القيمة (على سبيل المثال، org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:276
+#: src/constants_window.rs:277
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -284,15 +284,15 @@ msgstr "مراقب Switchcraft"
 msgid "Monitor theme changes and run commands"
 msgstr "مراقبة تغييرات السمة وتشغيل الأوامر"
 
-#: src/preferences.rs:59
+#: src/preferences.rs:60
 msgid "Preferences"
 msgstr "التفضيلات"
 
-#: src/preferences.rs:88
+#: src/preferences.rs:89
 msgid "Automatic Switching"
 msgstr "التبديل التلقائي"
 
-#: src/preferences.rs:90
+#: src/preferences.rs:91
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -300,26 +300,18 @@ msgstr ""
 "تم ضبط KDE Plasma لتبديل السمات العالمية تلقائيًا. قم بإيقاف تشغيل ذلك "
 "لاستخدام هذا الجدول الزمني."
 
-#: src/preferences.rs:92
-msgid ""
-"Switch KDE's default light and dark global themes on a schedule. Needs "
-"background monitoring."
-msgstr ""
-"قم بتبديل سمات KDE الافتراضية الفاتحة والداكنة وفقًا لجدول زمني. يحتاج إلى "
-"مراقبة الخلفية."
-
-#: src/preferences.rs:94
+#: src/preferences.rs:93
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
 msgstr ""
 "التبديل بين النمط الفاتح والداكن وفقًا لجدول زمني. يحتاج إلى مراقبة الخلفية."
 
-#: src/preferences.rs:101
+#: src/preferences.rs:100
 msgid "Automatic Switching Is Set in KDE"
 msgstr "تم ضبط التبديل التلقائي في KDE"
 
-#: src/preferences.rs:103
+#: src/preferences.rs:102
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
@@ -327,173 +319,186 @@ msgstr ""
 "قم بإيقاف تشغيل \"التبديل إلى الوضع الداكن ليلاً\" في إعدادات النظام لاستخدام "
 "هذا الجدول الزمني."
 
-#: src/preferences.rs:110
+#: src/preferences.rs:109
 msgid "Open Settings"
 msgstr "افتح الإعدادات"
 
-#: src/preferences.rs:123
+#: src/preferences.rs:122
 msgid "Schedule"
 msgstr "الجدولة"
 
-#: src/preferences.rs:126
+#: src/preferences.rs:125
 msgid "Off"
 msgstr "إيقاف"
 
-#: src/preferences.rs:127
+#: src/preferences.rs:126
 msgid "Sunset to Sunrise"
 msgstr "من غروب الشمس إلى شروق الشمس"
 
-#: src/preferences.rs:128
+#: src/preferences.rs:127
 msgid "Custom Times"
 msgstr "الأوقات المخصصة"
 
-#: src/preferences.rs:148
+#: src/preferences.rs:147
 msgid "Location"
 msgstr "الموقع"
 
-#: src/preferences.rs:151
+#: src/preferences.rs:150
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: src/preferences.rs:152
+#: src/preferences.rs:151
 msgid "Manual"
 msgstr "يدوي"
 
-#: src/preferences.rs:167
+#: src/preferences.rs:166
 msgid "Latitude"
 msgstr "خط العرض"
 
-#: src/preferences.rs:168
+#: src/preferences.rs:167
 msgid "Longitude"
 msgstr "خط الطول"
 
-#: src/preferences.rs:175
+#: src/preferences.rs:174
 msgid "Light From"
 msgstr "الوضع الفاتح من"
 
-#: src/preferences.rs:176
+#: src/preferences.rs:175
 msgid "Dark From"
 msgstr "الوضع الداكن من"
 
 #: src/preferences.rs:206
+msgid "Appearance"
+msgstr ""
+
+#: src/preferences.rs:210
+msgid "Plasma Look"
+msgstr ""
+
+#: src/preferences.rs:212
+msgid ""
+"Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart."
+msgstr ""
+
+#: src/preferences.rs:221
 msgid "Configuration"
 msgstr "التكوين"
 
-#: src/preferences.rs:208
+#: src/preferences.rs:223
 msgid "Import or export commands and constants together as a zip archive."
 msgstr "قم باستيراد أو تصدير الأوامر والثوابت معًا كأرشيف مضغوط."
 
-#: src/preferences.rs:213 src/preferences.rs:436
+#: src/preferences.rs:228 src/preferences.rs:451
 msgid "Import Configuration"
 msgstr "استيراد التكوين"
 
-#: src/preferences.rs:216
+#: src/preferences.rs:231
 msgid "Replace local commands and constants from a zip file."
 msgstr "استبدال الأوامر والثوابت المحلية من ملف مضغوط."
 
-#: src/preferences.rs:219
+#: src/preferences.rs:234
 msgid "Import"
 msgstr "استورد"
 
-#: src/preferences.rs:230 src/preferences.rs:471
+#: src/preferences.rs:245 src/preferences.rs:486
 msgid "Export Configuration"
 msgstr "تصدير التكوين"
 
-#: src/preferences.rs:232
+#: src/preferences.rs:247
 msgid "Save commands and constants into a zip file."
 msgstr "حفظ الأوامر والثوابت في ملف مضغوط."
 
-#: src/preferences.rs:234
+#: src/preferences.rs:249
 msgid "Export"
 msgstr "صدّر"
 
-#: src/preferences.rs:245
+#: src/preferences.rs:260
 msgid "Danger Zone"
 msgstr "منطقة الخطر"
 
-#: src/preferences.rs:247
+#: src/preferences.rs:262
 msgid "Remove all saved commands and constants from this device."
 msgstr "قم بإزالة جميع الأوامر والثوابت المحفوظة من هذا الجهاز."
 
-#: src/preferences.rs:252
+#: src/preferences.rs:267
 msgid "Delete All Configuration"
 msgstr "حذف جميع التكوينات"
 
-#: src/preferences.rs:255
+#: src/preferences.rs:270
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr "يحذف commands.json وconstants.json. لا يمكن التراجع عن هذا."
 
-#: src/preferences.rs:338
+#: src/preferences.rs:353
 msgid "Location unknown"
 msgstr "الموقع غير معروف"
 
-#: src/preferences.rs:344
+#: src/preferences.rs:359
 msgid "The sun stays down today"
 msgstr "الشمس لا تشرق اليوم"
 
-#: src/preferences.rs:347
+#: src/preferences.rs:362
 msgid "The sun stays up today"
 msgstr "الشمس لا تغرب اليوم"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:368
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "شروق الشمس %s، غروب الشمس %s"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:375
 msgid "Could not open System Settings"
 msgstr "لا يمكن فتح إعدادات النظام"
 
-#: src/preferences.rs:369
+#: src/preferences.rs:384
 msgid "Hour"
 msgstr "ساعة"
 
-#: src/preferences.rs:370
+#: src/preferences.rs:385
 msgid "Minute"
 msgstr "دقيقة"
 
-#: src/preferences.rs:453
+#: src/preferences.rs:468
 msgid "Configuration imported"
 msgstr "تم استيراد التكوين"
 
-#: src/preferences.rs:463
+#: src/preferences.rs:478
 #, c-format
 msgid "Import failed: %s"
 msgstr "فشل الاستيراد: %s"
 
-#: src/preferences.rs:488
+#: src/preferences.rs:503
 msgid "Configuration exported"
 msgstr "تم تصدير التكوين"
 
-#: src/preferences.rs:498
+#: src/preferences.rs:513
 #, c-format
 msgid "Export failed: %s"
 msgstr "فشل التصدير: %s"
 
-#: src/preferences.rs:506
+#: src/preferences.rs:521
 msgid "Delete all configuration?"
 msgstr "هل تريد حذف كافة التكوينات؟"
 
-#: src/preferences.rs:508
+#: src/preferences.rs:523
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr "سيؤدي هذا إلى إزالة كل أمر وثابت. لا يمكن التراجع عن هذا الإجراء."
 
-#: src/preferences.rs:537
+#: src/preferences.rs:551
 msgid "Configuration deleted"
 msgstr "تم حذف التكوين"
 
-#: src/preferences.rs:542
+#: src/preferences.rs:556
 #, c-format
 msgid "Delete failed: %s"
 msgstr "فشل الحذف: %s"
 
-#: src/runner.rs:122
+#: src/runner.rs:134
 #, c-format
 msgid "Exited with code %d"
 msgstr "تم الخروج بالرمز %d"
 
-#: src/runner.rs:128
+#: src/runner.rs:140
 #, c-format
 msgid "Killed by signal %d"
 msgstr "تم القتل بواسطة الإشارة %d"
@@ -506,80 +511,108 @@ msgstr "فاتح"
 msgid "Dark"
 msgstr "داكن"
 
-#: src/window.rs:110
+#: src/window.rs:111 src/window.rs:877
+msgid "Support Switchcraft"
+msgstr ""
+
+#: src/window.rs:119
 msgid "Keyboard Shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
 
-#: src/window.rs:111
+#: src/window.rs:120
 msgid "About Switchcraft"
 msgstr "حول Switchcraft"
 
-#: src/window.rs:112
+#: src/window.rs:121
 msgid "Quit"
 msgstr "أنهِ"
 
-#: src/window.rs:121
+#: src/window.rs:131
 msgid "Run the background process that reacts to theme changes."
 msgstr "قم بتشغيل عملية الخلفية التي تتفاعل مع تغييرات السمة."
 
-#: src/window.rs:123 src/window.rs:131
+#: src/window.rs:133 src/window.rs:141
 msgid "Monitor"
 msgstr "مراقب"
 
-#: src/window.rs:137
+#: src/window.rs:147
 msgid "No Commands"
 msgstr "لا توجد أوامر"
 
-#: src/window.rs:139
+#: src/window.rs:149
 msgid ""
 "Use the '+' button in the header bar or press (Ctrl+N) to add a command."
 msgstr "استخدم الزر '+' في شريط الرأس أو اضغط على (Ctrl+N) لإضافة أمر."
 
-#: src/window.rs:182
+#: src/window.rs:192
 msgid "Commands"
 msgstr "الأوامر"
 
-#: src/window.rs:183
+#: src/window.rs:193
 msgid "Active commands that will run when their theme matches."
 msgstr "الأوامر النشطة التي ستعمل عند تطابق سمة كل منها."
 
-#: src/window.rs:188
+#: src/window.rs:198
 msgid "Disabled"
 msgstr "معطّل"
 
-#: src/window.rs:189
+#: src/window.rs:199
 msgid "Saved commands that are currently turned off."
 msgstr "الأوامر المحفوظة التي تم إيقاف تشغيلها حاليًا."
 
-#: src/window.rs:371
+#: src/window.rs:381
 msgid "Duplicate"
 msgstr "تكرار"
 
-#: src/window.rs:384
+#: src/window.rs:394
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
 
-#: src/window.rs:796
+#: src/window.rs:806
 msgid "Command deleted"
 msgstr "تم حذف الأمر"
 
-#: src/window.rs:797
+#: src/window.rs:807
 msgid "Undo"
 msgstr "تراجع"
 
-#: src/window.rs:855
+#: src/window.rs:866 src/window.rs:930
 msgid "Contributors"
 msgstr "المساهمون"
 
-#: src/window.rs:858
+#: src/window.rs:869
 msgid "Credits"
 msgstr "شكر وتقدير"
 
-#: src/window.rs:911
+#: src/window.rs:905
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: src/window.rs:918
+msgid "Sponsor Me ♡"
+msgstr ""
+
+#: src/window.rs:919
+msgid "Become a Sponsor on GitHub"
+msgstr ""
+
+#: src/window.rs:924
+msgid "Star Switchcraft"
+msgstr ""
+
+#: src/window.rs:925
+msgid "Star Switchcraft on GitHub"
+msgstr ""
+
+#: src/window.rs:931
+msgid "View Contributors on GitHub"
+msgstr ""
+
+#: src/window.rs:1007
 msgid "Background monitoring is now active"
 msgstr "مراقبة الخلفية نشطة الآن"
 
-#: src/window.rs:913
+#: src/window.rs:1009
 msgid "Background monitoring is now inactive"
 msgstr "مراقبة الخلفية غير نشطة الآن"
 
@@ -675,62 +708,69 @@ msgstr ""
 "mode هي manual. تعني القيم خارج النطاق أنه لم يُحدَّد أي موقع، وأن المنطقة "
 "الزمنية للنظام تحدد الموقع."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:4
-msgid "Switchcraft"
-msgstr "Switchcraft"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:6
-msgid "Arnis Kemlers"
-msgstr "Arnis Kemlers"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:8
-msgid "Automate light and dark theme switching"
-msgstr "أتمتة التبديل بين السمة الفاتحة والداكنة"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:12
-msgid ""
-"Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
-"every switch it runs your shell commands and applies per-theme settings such "
-"as the wallpaper, icon, GTK and Kvantum themes. Applications that do not "
-"follow the system style stay in sync."
+#: data/com.github.Switchcraft.gschema.xml:52
+msgid "Match the Plasma desktop"
 msgstr ""
-"يتابع Switchcraft النمط الفاتح والداكن في GNOME و KDE Plasma. عند كل تبديل "
-"يشغّل أوامر shell الخاصة بك ويطبّق إعدادات خاصة بكل سمة، مثل صورة الخلفية "
-"وسمات الأيقونات و GTK و Kvantum. وبذلك تبقى التطبيقات التي لا تتبع نمط "
-"النظام متوافقة معه."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
+#: data/com.github.Switchcraft.gschema.xml:53
 msgid ""
-"It can also switch the style for you at sunset and sunrise or at custom "
-"times."
+"On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and "
+"KWin title bars. Read when the main window opens."
 msgstr ""
-"يمكنه أيضًا تبديل النمط تلقائيًا عند غروب الشمس وشروقها أو في أوقات مخصصة."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
-msgid ""
-"Built-in commands: pick a setting and a value from a list instead of typing "
-"a command"
-msgstr "أوامر مضمّنة: اختر إعدادًا وقيمة من قائمة بدلًا من كتابة أمر"
+#~ msgid ""
+#~ "Switch KDE's default light and dark global themes on a schedule. Needs "
+#~ "background monitoring."
+#~ msgstr ""
+#~ "قم بتبديل سمات KDE الافتراضية الفاتحة والداكنة وفقًا لجدول زمني. يحتاج إلى "
+#~ "مراقبة الخلفية."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
-msgid "KDE Plasma and Kvantum support"
-msgstr "دعم KDE Plasma و Kvantum"
+#~ msgid "Switchcraft"
+#~ msgstr "Switchcraft"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
-msgid "Automatic switching at sunset and sunrise or at custom times"
-msgstr "تبديل تلقائي عند غروب الشمس وشروقها أو في أوقات مخصصة"
+#~ msgid "Arnis Kemlers"
+#~ msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:46
-msgid ""
-"Redesigned command list with drag-and-drop reordering, command testing and "
-"undo"
-msgstr ""
-"قائمة أوامر معاد تصميمها مع إعادة الترتيب بالسحب والإفلات واختبار الأوامر "
-"والتراجع"
+#~ msgid "Automate light and dark theme switching"
+#~ msgstr "أتمتة التبديل بين السمة الفاتحة والداكنة"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:47
-msgid "Translated into 22 languages"
-msgstr "مترجم إلى 22 لغة"
+#~ msgid ""
+#~ "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
+#~ "every switch it runs your shell commands and applies per-theme settings "
+#~ "such as the wallpaper, icon, GTK and Kvantum themes. Applications that do "
+#~ "not follow the system style stay in sync."
+#~ msgstr ""
+#~ "يتابع Switchcraft النمط الفاتح والداكن في GNOME و KDE Plasma. عند كل "
+#~ "تبديل يشغّل أوامر shell الخاصة بك ويطبّق إعدادات خاصة بكل سمة، مثل صورة "
+#~ "الخلفية وسمات الأيقونات و GTK و Kvantum. وبذلك تبقى التطبيقات التي لا "
+#~ "تتبع نمط النظام متوافقة معه."
+
+#~ msgid ""
+#~ "It can also switch the style for you at sunset and sunrise or at custom "
+#~ "times."
+#~ msgstr ""
+#~ "يمكنه أيضًا تبديل النمط تلقائيًا عند غروب الشمس وشروقها أو في أوقات مخصصة."
+
+#~ msgid ""
+#~ "Built-in commands: pick a setting and a value from a list instead of "
+#~ "typing a command"
+#~ msgstr "أوامر مضمّنة: اختر إعدادًا وقيمة من قائمة بدلًا من كتابة أمر"
+
+#~ msgid "KDE Plasma and Kvantum support"
+#~ msgstr "دعم KDE Plasma و Kvantum"
+
+#~ msgid "Automatic switching at sunset and sunrise or at custom times"
+#~ msgstr "تبديل تلقائي عند غروب الشمس وشروقها أو في أوقات مخصصة"
+
+#~ msgid ""
+#~ "Redesigned command list with drag-and-drop reordering, command testing "
+#~ "and undo"
+#~ msgstr ""
+#~ "قائمة أوامر معاد تصميمها مع إعادة الترتيب بالسحب والإفلات واختبار الأوامر "
+#~ "والتراجع"
+
+#~ msgid "Translated into 22 languages"
+#~ msgstr "مترجم إلى 22 لغة"
 
 #~ msgid "The 'zip' command is required to export."
 #~ msgstr "الأمر \"zip\" مطلوب للتصدير."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: switchcraft 2.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/kem-a/switchcraft/issues\n"
-"POT-Creation-Date: 2026-12-01 10:05+0200\n"
+"POT-Creation-Date: 2026-12-13 18:25+0200\n"
 "PO-Revision-Date: 2026-11-11 12:02+0000\n"
 "Last-Translator: Switchcraft translators\n"
 "Language-Team: none\n"
@@ -17,72 +17,72 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/application.rs:135
+#: src/application.rs:141
 msgid "Show version information"
 msgstr "Afficher les informations sur la version"
 
-#: src/application.rs:143
+#: src/application.rs:149
 msgid "Run in background for theme monitoring"
 msgstr "Exécuter en arrière-plan pour la surveillance du thème"
 
-#: src/builtins.rs:377
+#: src/builtins.rs:375
 msgid "Color Scheme"
 msgstr "Schéma de couleurs"
 
-#: src/builtins.rs:378
+#: src/builtins.rs:376
 msgid "Accent Color"
 msgstr "Couleur d’accentuation"
 
-#: src/builtins.rs:379
+#: src/builtins.rs:377
 msgid "Icon Theme"
 msgstr "Thème d’icônes"
 
-#: src/builtins.rs:380
+#: src/builtins.rs:378
 msgid "GTK Theme"
 msgstr "Thème GTK"
 
-#: src/builtins.rs:381
+#: src/builtins.rs:379
 msgid "Cursor Theme"
 msgstr "Thème de curseur"
 
-#: src/builtins.rs:382
+#: src/builtins.rs:380
 msgid "Shell Theme"
 msgstr "Thème du Shell"
 
-#: src/builtins.rs:383
+#: src/builtins.rs:381
 msgid "Wallpaper"
 msgstr "Papier peint"
 
-#: src/builtins.rs:384
+#: src/builtins.rs:382
 msgid "Night Light"
 msgstr "Lumière de nuit"
 
-#: src/builtins.rs:385
+#: src/builtins.rs:383
 msgid "Global Theme"
 msgstr "Thème global"
 
-#: src/builtins.rs:386
+#: src/builtins.rs:384
 msgid "Plasma Style"
 msgstr "Style de Plasma"
 
-#: src/builtins.rs:387
+#: src/builtins.rs:385
 msgid "Kvantum Theme"
 msgstr "Thème Kvantum"
 
-#: src/builtins.rs:437
+#: src/builtins.rs:435
 msgid "Switches to the light style and would loop in Dark mode"
 msgstr "Passe au style clair et boucle en mode sombre"
 
-#: src/builtins.rs:440
+#: src/builtins.rs:438
 msgid "Switches to the dark style and would loop in Light mode"
 msgstr "Passe au style sombre et boucle en mode clair"
 
-#: src/builtins.rs:462
+#: src/builtins.rs:460
 #, c-format
 msgid "%s is already set in this mode"
 msgstr "%s est déjà défini dans ce mode"
 
-#: src/builtins.rs:469
+#: src/builtins.rs:467
 msgid "This command is already in this mode"
 msgstr "Cette commande est déjà dans ce mode"
 
@@ -221,15 +221,15 @@ msgstr "Commande réussie"
 msgid "Select Wallpaper"
 msgstr "Sélectionnez le fond d'écran"
 
-#: src/constants_window.rs:47
+#: src/constants_window.rs:48
 msgid "Constants"
 msgstr "Constantes"
 
-#: src/constants_window.rs:68 src/constants_window.rs:226
+#: src/constants_window.rs:69 src/constants_window.rs:227
 msgid "Add Constant"
 msgstr "Ajouter une constante"
 
-#: src/constants_window.rs:86
+#: src/constants_window.rs:87
 #, no-rust-format
 msgid ""
 "Define constants to use in your commands. Reference them with $NAME or $"
@@ -238,39 +238,39 @@ msgstr ""
 "Définissez les constantes à utiliser dans vos commandes. Référencez-les avec "
 "$NAME ou ${NAME}."
 
-#: src/constants_window.rs:106
+#: src/constants_window.rs:107
 msgid "No Constants"
 msgstr "Aucune constante"
 
-#: src/constants_window.rs:107
+#: src/constants_window.rs:108
 msgid "Click the '+' button to define a constant."
 msgstr "Cliquez sur le bouton '+' pour définir une constante."
 
-#: src/constants_window.rs:183
+#: src/constants_window.rs:184
 msgid "Edit constant"
 msgstr "Modifier la constante"
 
-#: src/constants_window.rs:195
+#: src/constants_window.rs:196
 msgid "Remove constant"
 msgstr "Supprimer la constante"
 
-#: src/constants_window.rs:224
+#: src/constants_window.rs:225
 msgid "Edit Constant"
 msgstr "Modifier la constante"
 
-#: src/constants_window.rs:231
+#: src/constants_window.rs:232
 msgid "Define a constant name and value."
 msgstr "Définissez un nom et une valeur de constante."
 
-#: src/constants_window.rs:257
+#: src/constants_window.rs:258
 msgid "Constant name (e.g., D2DL_SCHEMA)"
 msgstr "Nom de la constante (par exemple, D2DL_SCHEMA)"
 
-#: src/constants_window.rs:267
+#: src/constants_window.rs:268
 msgid "Value (e.g., org.gnome.shell.extensions.dash2dock-lite)"
 msgstr "Valeur (par exemple, org.gnome.shell.extensions.dash2dock-lite)"
 
-#: src/constants_window.rs:276
+#: src/constants_window.rs:277
 #, no-rust-format
 msgid ""
 "Use in commands as $NAME or ${NAME}. Names use letters, numbers and "
@@ -287,15 +287,15 @@ msgstr "Moniteur Switchcraft"
 msgid "Monitor theme changes and run commands"
 msgstr "Surveiller les changements de thème et exécuter des commandes"
 
-#: src/preferences.rs:59
+#: src/preferences.rs:60
 msgid "Preferences"
 msgstr "Préférences"
 
-#: src/preferences.rs:88
+#: src/preferences.rs:89
 msgid "Automatic Switching"
 msgstr "Commutation automatique"
 
-#: src/preferences.rs:90
+#: src/preferences.rs:91
 msgid ""
 "KDE Plasma is set to switch global themes automatically. Turn that off to "
 "use this schedule."
@@ -303,15 +303,7 @@ msgstr ""
 "KDE Plasma est configuré pour changer automatiquement de thème global. "
 "Désactivez-le pour utiliser ce programme."
 
-#: src/preferences.rs:92
-msgid ""
-"Switch KDE's default light and dark global themes on a schedule. Needs "
-"background monitoring."
-msgstr ""
-"Changez les thèmes globaux clairs et sombres par défaut de KDE selon un "
-"calendrier. Nécessite une surveillance en arrière-plan."
-
-#: src/preferences.rs:94
+#: src/preferences.rs:93
 msgid ""
 "Switch between light and dark style on a schedule. Needs background "
 "monitoring."
@@ -319,11 +311,11 @@ msgstr ""
 "Basculez entre le style clair et sombre selon un calendrier. Nécessite une "
 "surveillance en arrière-plan."
 
-#: src/preferences.rs:101
+#: src/preferences.rs:100
 msgid "Automatic Switching Is Set in KDE"
 msgstr "La commutation automatique est définie dans KDE"
 
-#: src/preferences.rs:103
+#: src/preferences.rs:102
 msgid ""
 "Turn off “Switch to Dark Mode at Night” in System Settings to use this "
 "schedule."
@@ -331,180 +323,193 @@ msgstr ""
 "Désactivez « Passer en mode sombre la nuit » dans les paramètres système "
 "pour utiliser ce programme."
 
-#: src/preferences.rs:110
+#: src/preferences.rs:109
 msgid "Open Settings"
 msgstr "Ouvrir les paramètres"
 
-#: src/preferences.rs:123
+#: src/preferences.rs:122
 msgid "Schedule"
 msgstr "Planification"
 
-#: src/preferences.rs:126
+#: src/preferences.rs:125
 msgid "Off"
 msgstr "Désactivé"
 
-#: src/preferences.rs:127
+#: src/preferences.rs:126
 msgid "Sunset to Sunrise"
 msgstr "Du coucher du soleil au lever du soleil"
 
-#: src/preferences.rs:128
+#: src/preferences.rs:127
 msgid "Custom Times"
 msgstr "Horaires personnalisés"
 
-#: src/preferences.rs:148
+#: src/preferences.rs:147
 msgid "Location"
 msgstr "Lieu"
 
-#: src/preferences.rs:151
+#: src/preferences.rs:150
 msgid "Automatic"
 msgstr "Automatique"
 
-#: src/preferences.rs:152
+#: src/preferences.rs:151
 msgid "Manual"
 msgstr "Manuel"
 
-#: src/preferences.rs:167
+#: src/preferences.rs:166
 msgid "Latitude"
 msgstr "Latitude"
 
-#: src/preferences.rs:168
+#: src/preferences.rs:167
 msgid "Longitude"
 msgstr "Longitude"
 
-#: src/preferences.rs:175
+#: src/preferences.rs:174
 msgid "Light From"
 msgstr "Clair à partir de"
 
-#: src/preferences.rs:176
+#: src/preferences.rs:175
 msgid "Dark From"
 msgstr "Sombre à partir de"
 
 #: src/preferences.rs:206
+msgid "Appearance"
+msgstr ""
+
+#: src/preferences.rs:210
+msgid "Plasma Look"
+msgstr ""
+
+#: src/preferences.rs:212
+msgid ""
+"Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart."
+msgstr ""
+
+#: src/preferences.rs:221
 msgid "Configuration"
 msgstr "Configuration"
 
-#: src/preferences.rs:208
+#: src/preferences.rs:223
 msgid "Import or export commands and constants together as a zip archive."
 msgstr ""
 "Importez ou exportez des commandes et des constantes ensemble sous forme "
 "d’archive zip."
 
-#: src/preferences.rs:213 src/preferences.rs:436
+#: src/preferences.rs:228 src/preferences.rs:451
 msgid "Import Configuration"
 msgstr "Importer la configuration"
 
-#: src/preferences.rs:216
+#: src/preferences.rs:231
 msgid "Replace local commands and constants from a zip file."
 msgstr ""
 "Remplacez les commandes et constantes locales à partir d'un fichier zip."
 
-#: src/preferences.rs:219
+#: src/preferences.rs:234
 msgid "Import"
 msgstr "Importer"
 
-#: src/preferences.rs:230 src/preferences.rs:471
+#: src/preferences.rs:245 src/preferences.rs:486
 msgid "Export Configuration"
 msgstr "Exporter la configuration"
 
-#: src/preferences.rs:232
+#: src/preferences.rs:247
 msgid "Save commands and constants into a zip file."
 msgstr "Enregistrez les commandes et les constantes dans un fichier zip."
 
-#: src/preferences.rs:234
+#: src/preferences.rs:249
 msgid "Export"
 msgstr "Exporter"
 
-#: src/preferences.rs:245
+#: src/preferences.rs:260
 msgid "Danger Zone"
 msgstr "Zone dangereuse"
 
-#: src/preferences.rs:247
+#: src/preferences.rs:262
 msgid "Remove all saved commands and constants from this device."
 msgstr ""
 "Supprimez toutes les commandes et constantes enregistrées de cet appareil."
 
-#: src/preferences.rs:252
+#: src/preferences.rs:267
 msgid "Delete All Configuration"
 msgstr "Supprimer toute la configuration"
 
-#: src/preferences.rs:255
+#: src/preferences.rs:270
 msgid "Deletes commands.json and constants.json. This cannot be undone."
 msgstr ""
 "Supprime commands.json et constants.json. Cela ne peut pas être annulé."
 
-#: src/preferences.rs:338
+#: src/preferences.rs:353
 msgid "Location unknown"
 msgstr "Lieu inconnu"
 
-#: src/preferences.rs:344
+#: src/preferences.rs:359
 msgid "The sun stays down today"
 msgstr "Le soleil reste couché aujourd'hui"
 
-#: src/preferences.rs:347
+#: src/preferences.rs:362
 msgid "The sun stays up today"
 msgstr "Le soleil reste levé aujourd'hui"
 
-#: src/preferences.rs:353
+#: src/preferences.rs:368
 #, c-format
 msgid "Sunrise %s, sunset %s"
 msgstr "Lever du soleil %s, coucher du soleil %s"
 
-#: src/preferences.rs:360
+#: src/preferences.rs:375
 msgid "Could not open System Settings"
 msgstr "Impossible d'ouvrir les paramètres système"
 
-#: src/preferences.rs:369
+#: src/preferences.rs:384
 msgid "Hour"
 msgstr "Heure"
 
-#: src/preferences.rs:370
+#: src/preferences.rs:385
 msgid "Minute"
 msgstr "Minute"
 
-#: src/preferences.rs:453
+#: src/preferences.rs:468
 msgid "Configuration imported"
 msgstr "Configuration importée"
 
-#: src/preferences.rs:463
+#: src/preferences.rs:478
 #, c-format
 msgid "Import failed: %s"
 msgstr "Échec de l'importation : %s"
 
-#: src/preferences.rs:488
+#: src/preferences.rs:503
 msgid "Configuration exported"
 msgstr "Configuration exportée"
 
-#: src/preferences.rs:498
+#: src/preferences.rs:513
 #, c-format
 msgid "Export failed: %s"
 msgstr "Échec de l'exportation : %s"
 
-#: src/preferences.rs:506
+#: src/preferences.rs:521
 msgid "Delete all configuration?"
 msgstr "Supprimer toute la configuration ?"
 
-#: src/preferences.rs:508
+#: src/preferences.rs:523
 msgid ""
 "This will remove every command and constant. This action cannot be undone."
 msgstr ""
 "Cela supprimera chaque commande et constante. Cette action ne peut pas être "
 "annulée."
 
-#: src/preferences.rs:537
+#: src/preferences.rs:551
 msgid "Configuration deleted"
 msgstr "Configuration supprimée"
 
-#: src/preferences.rs:542
+#: src/preferences.rs:556
 #, c-format
 msgid "Delete failed: %s"
 msgstr "Échec de la suppression : %s"
 
-#: src/runner.rs:122
+#: src/runner.rs:134
 #, c-format
 msgid "Exited with code %d"
 msgstr "Quitté avec le code %d"
 
-#: src/runner.rs:128
+#: src/runner.rs:140
 #, c-format
 msgid "Killed by signal %d"
 msgstr "Tué par le signal %d"
@@ -517,83 +522,111 @@ msgstr "Clair"
 msgid "Dark"
 msgstr "Foncé"
 
-#: src/window.rs:110
+#: src/window.rs:111 src/window.rs:877
+msgid "Support Switchcraft"
+msgstr ""
+
+#: src/window.rs:119
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: src/window.rs:111
+#: src/window.rs:120
 msgid "About Switchcraft"
 msgstr "À propos de Switchcraft"
 
-#: src/window.rs:112
+#: src/window.rs:121
 msgid "Quit"
 msgstr "Quitter"
 
-#: src/window.rs:121
+#: src/window.rs:131
 msgid "Run the background process that reacts to theme changes."
 msgstr ""
 "Exécutez le processus en arrière-plan qui réagit aux changements de thème."
 
-#: src/window.rs:123 src/window.rs:131
+#: src/window.rs:133 src/window.rs:141
 msgid "Monitor"
 msgstr "Surveillance"
 
-#: src/window.rs:137
+#: src/window.rs:147
 msgid "No Commands"
 msgstr "Aucune commande"
 
-#: src/window.rs:139
+#: src/window.rs:149
 msgid ""
 "Use the '+' button in the header bar or press (Ctrl+N) to add a command."
 msgstr ""
 "Utilisez le bouton '+' dans la barre d'en-tête ou appuyez sur (Ctrl+N) pour "
 "ajouter une commande."
 
-#: src/window.rs:182
+#: src/window.rs:192
 msgid "Commands"
 msgstr "Commandes"
 
-#: src/window.rs:183
+#: src/window.rs:193
 msgid "Active commands that will run when their theme matches."
 msgstr "Commandes actives qui s'exécuteront lorsque leur thème correspond."
 
-#: src/window.rs:188
+#: src/window.rs:198
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: src/window.rs:189
+#: src/window.rs:199
 msgid "Saved commands that are currently turned off."
 msgstr "Commandes enregistrées qui sont actuellement désactivées."
 
-#: src/window.rs:371
+#: src/window.rs:381
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-#: src/window.rs:384
+#: src/window.rs:394
 msgid "Drag to reorder"
 msgstr "Faites glisser pour réorganiser"
 
-#: src/window.rs:796
+#: src/window.rs:806
 msgid "Command deleted"
 msgstr "Commande supprimée"
 
-#: src/window.rs:797
+#: src/window.rs:807
 msgid "Undo"
 msgstr "Annuler"
 
-#: src/window.rs:855
+#: src/window.rs:866 src/window.rs:930
 msgid "Contributors"
 msgstr "Contributeurs"
 
-#: src/window.rs:858
+#: src/window.rs:869
 msgid "Credits"
 msgstr "Crédits"
 
-#: src/window.rs:911
+#: src/window.rs:905
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: src/window.rs:918
+msgid "Sponsor Me ♡"
+msgstr ""
+
+#: src/window.rs:919
+msgid "Become a Sponsor on GitHub"
+msgstr ""
+
+#: src/window.rs:924
+msgid "Star Switchcraft"
+msgstr ""
+
+#: src/window.rs:925
+msgid "Star Switchcraft on GitHub"
+msgstr ""
+
+#: src/window.rs:931
+msgid "View Contributors on GitHub"
+msgstr ""
+
+#: src/window.rs:1007
 msgid "Background monitoring is now active"
 msgstr "La surveillance en arrière-plan est désormais active"
 
-#: src/window.rs:913
+#: src/window.rs:1009
 msgid "Background monitoring is now inactive"
 msgstr "La surveillance en arrière-plan est désormais inactive"
 
@@ -696,68 +729,75 @@ msgstr ""
 "mode vaut manual. Des valeurs hors limites signifient qu’aucun lieu n’est "
 "défini, et le fuseau horaire du système donne le lieu."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:4
-msgid "Switchcraft"
-msgstr "Switchcraft"
+#: data/com.github.Switchcraft.gschema.xml:52
+msgid "Match the Plasma desktop"
+msgstr ""
 
-#: data/com.github.Switchcraft.metainfo.xml.in:6
-msgid "Arnis Kemlers"
-msgstr "Arnis Kemlers"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:8
-msgid "Automate light and dark theme switching"
-msgstr "Automatiser le passage entre thème clair et sombre"
-
-#: data/com.github.Switchcraft.metainfo.xml.in:12
+#: data/com.github.Switchcraft.gschema.xml:53
 msgid ""
-"Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
-"every switch it runs your shell commands and applies per-theme settings such "
-"as the wallpaper, icon, GTK and Kvantum themes. Applications that do not "
-"follow the system style stay in sync."
+"On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and "
+"KWin title bars. Read when the main window opens."
 msgstr ""
-"Switchcraft suit le style clair et sombre de GNOME et de KDE Plasma. À "
-"chaque changement, il exécute vos commandes shell et applique des réglages "
-"propres à chaque thème, comme le fond d'écran et les thèmes d'icônes, GTK et "
-"Kvantum. Les applications qui ne suivent pas le style du système restent "
-"ainsi synchronisées."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:13
-msgid ""
-"It can also switch the style for you at sunset and sunrise or at custom "
-"times."
-msgstr ""
-"Il peut aussi changer le style pour vous au coucher et au lever du soleil ou "
-"à des horaires personnalisés."
+#~ msgid ""
+#~ "Switch KDE's default light and dark global themes on a schedule. Needs "
+#~ "background monitoring."
+#~ msgstr ""
+#~ "Changez les thèmes globaux clairs et sombres par défaut de KDE selon un "
+#~ "calendrier. Nécessite une surveillance en arrière-plan."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:43
-msgid ""
-"Built-in commands: pick a setting and a value from a list instead of typing "
-"a command"
-msgstr ""
-"Commandes intégrées : choisissez un réglage et une valeur dans une liste au "
-"lieu de saisir une commande"
+#~ msgid "Switchcraft"
+#~ msgstr "Switchcraft"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:44
-msgid "KDE Plasma and Kvantum support"
-msgstr "Prise en charge de KDE Plasma et de Kvantum"
+#~ msgid "Arnis Kemlers"
+#~ msgstr "Arnis Kemlers"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:45
-msgid "Automatic switching at sunset and sunrise or at custom times"
-msgstr ""
-"Changement automatique au coucher et au lever du soleil ou à des horaires "
-"personnalisés"
+#~ msgid "Automate light and dark theme switching"
+#~ msgstr "Automatiser le passage entre thème clair et sombre"
 
-#: data/com.github.Switchcraft.metainfo.xml.in:46
-msgid ""
-"Redesigned command list with drag-and-drop reordering, command testing and "
-"undo"
-msgstr ""
-"Liste de commandes repensée avec réorganisation par glisser-déposer, test "
-"des commandes et annulation"
+#~ msgid ""
+#~ "Switchcraft follows the light and dark style of GNOME and KDE Plasma. On "
+#~ "every switch it runs your shell commands and applies per-theme settings "
+#~ "such as the wallpaper, icon, GTK and Kvantum themes. Applications that do "
+#~ "not follow the system style stay in sync."
+#~ msgstr ""
+#~ "Switchcraft suit le style clair et sombre de GNOME et de KDE Plasma. À "
+#~ "chaque changement, il exécute vos commandes shell et applique des "
+#~ "réglages propres à chaque thème, comme le fond d'écran et les thèmes "
+#~ "d'icônes, GTK et Kvantum. Les applications qui ne suivent pas le style du "
+#~ "système restent ainsi synchronisées."
 
-#: data/com.github.Switchcraft.metainfo.xml.in:47
-msgid "Translated into 22 languages"
-msgstr "Traduit en 22 langues"
+#~ msgid ""
+#~ "It can also switch the style for you at sunset and sunrise or at custom "
+#~ "times."
+#~ msgstr ""
+#~ "Il peut aussi changer le style pour vous au coucher et au lever du soleil "
+#~ "ou à des horaires personnalisés."
+
+#~ msgid ""
+#~ "Built-in commands: pick a setting and a value from a list instead of "
+#~ "typing a command"
+#~ msgstr ""
+#~ "Commandes intégrées : choisissez un réglage et une valeur dans une liste "
+#~ "au lieu de saisir une commande"
+
+#~ msgid "KDE Plasma and Kvantum support"
+#~ msgstr "Prise en charge de KDE Plasma et de Kvantum"
+
+#~ msgid "Automatic switching at sunset and sunrise or at custom times"
+#~ msgstr ""
+#~ "Changement automatique au coucher et au lever du soleil ou à des horaires "
+#~ "personnalisés"
+
+#~ msgid ""
+#~ "Redesigned command list with drag-and-drop reordering, command testing "
+#~ "and undo"
+#~ msgstr ""
+#~ "Liste de commandes repensée avec réorganisation par glisser-déposer, test "
+#~ "des commandes et annulation"
+
+#~ msgid "Translated into 22 languages"
+#~ msgstr "Traduit en 22 langues"
 
 #~ msgid "The 'zip' command is required to export."
 #~ msgstr "La commande 'zip' est requise pour exporter."
