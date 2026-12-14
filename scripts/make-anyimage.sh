@@ -113,6 +113,7 @@ export UPINFO="gh-releases-zsync|kem-a|switchcraft|latest|*anylinux*${ARCH}.AppI
 export ICON=/usr/share/icons/hicolor/scalable/apps/com.github.Switchcraft.svg
 export DESKTOP=/usr/share/applications/com.github.Switchcraft.desktop
 export ANYLINUX_LIB=1
+export USE_HOST_DRIVERS=1
 
 # ── Download quick-sharun if not already available ───────────────────
 if command -v quick-sharun >/dev/null 2>&1; then
