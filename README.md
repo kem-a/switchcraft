@@ -9,167 +9,124 @@
 ![Rust](https://img.shields.io/badge/Rust-language-orange?logo=rust)
 [![Stars](https://img.shields.io/github/stars/kem-a/switchcraft?style=social)](https://github.com/kem-a/switchcraft/stargazers)
 
-**Switchcraft** is a GTK/Libadwaita developed desktop utility that makes your whole desktop follow the light/dark style on GNOME and KDE Plasma. A lightweight **background monitor** watches the system preference and, on every switch, runs your shell commands and applies per-theme settings such as icons, wallpaper, GTK, shell and Kvantum themes. It can also switch the style for you **at sunset and sunrise** or at custom times.
+A small utility for GNOME and KDE Plasma that makes the whole desktop follow the light and dark style. It is written in Rust with GTK 4 and libadwaita. Each time the style changes, it runs your shell commands and applies per-theme settings such as icons, wallpaper, GTK, shell and Kvantum themes. It can also switch the style for you at sunset and sunrise, or at times you pick.
 
-> **This AppImage bundles everything and it should work on any Linux distro, including old and musl-based ones.**
+> This AppImage bundles everything and it should work on any Linux distro, including old and musl-based ones.
 
-Switchcraft doesn't require FUSE to run, thanks to the [uruntime](https://github.com/VHSgunzo/uruntime)
+Kiwi Weather doesn't require FUSE to run, thanks to the [uruntime](https://github.com/VHSgunzo/uruntime)
 
 ## Preview
 
-<img width="967" height="737" alt="Switchcraft-light" src="https://github.com/user-attachments/assets/36fb4e97-45f7-4c1d-bc4c-ebff35c124e9" />
+<img width="967" height="737" alt="Switchcraft with its list of light and dark commands" src="https://github.com/user-attachments/assets/36fb4e97-45f7-4c1d-bc4c-ebff35c124e9" />
 
-## Features
+## Commands
 
-- **Custom commands**: Run any shell command when the desktop switches to light or dark style.
-- **Built-in commands**: Pick a setting and a value from a list instead of typing a command. Only the ones for the running desktop are offered:
-  - GNOME: color scheme, accent color, icon, GTK, cursor and shell theme, wallpaper, Night Light.
-  - KDE Plasma: global theme, color scheme, Plasma style, icon and cursor theme, wallpaper.
-  - Any desktop: Kvantum theme, when Kvantum is installed.
-- **Automatic switching**: Switch between light and dark style at sunset and sunrise, or at custom times, in **Preferences → Automatic Switching**. Uses GeoClue for the location when allowed, else the system time zone. On KDE Plasma it runs your light or dark commands, so the global theme changes only if you add a Global Theme command, and it stays off while Plasma's own automatic switching is enabled.
-- **Background monitor**: The **Monitor** switch in the header starts the background process and adds it to autostart. The window can stay closed, and edits apply on the next theme switch without a restart.
-- **Constants**: Define reusable variables once and reference them in commands as `$NAME` or `${NAME}`.
-- **Command management**: Add, edit, enable or disable and delete commands, with undo for deletes. Drag rows to reorder them and flip a command between light and dark with one toggle.
-- **Import and export**: Save commands and constants into a zip archive and restore them on another machine.
+Every command belongs to either the light or the dark style, and Switchcraft runs the matching list when the desktop switches. You can type any shell command, or use a built-in one: pick a setting and a value from a list instead of writing the command yourself. Only the built-ins for the running desktop show up:
 
-<details> <summary> Command Examples <b>(click to open)</b> </summary>
+- GNOME: color scheme, accent color, icon, GTK, cursor and shell theme, wallpaper, Night Light.
+- KDE Plasma: global theme, color scheme, Plasma style, icon and cursor theme, wallpaper.
+- Any desktop: Kvantum theme, when Kvantum is installed.
 
-- Change Dash 2 Dock Lite background based on theme and using constants
+Commands can be edited, turned off or deleted, and a delete can be undone. Drag rows to reorder them. One toggle moves a command from light to dark or back.
 
-Light theme:
+Constants save you from repeating long values. Define one once and use it in any command as `$NAME` or `${NAME}`.
 
-`gsettings --schemadir $D2DL_SCHEMADIR set $D2DL_SCHEMA background-color '(0.063, 0.1216, 0.1882, 1.0)'`
+To take your setup to another machine, export the commands and constants to a zip file and import it there.
 
-Dark theme:
+## Background monitor
 
-`gsettings --schemadir $D2DL_SCHEMADIR set $D2DL_SCHEMA background-color '(0.3373, 0.4392, 0.5294, 1.0)'`
+The Monitor switch in the header starts the background monitor and adds it to autostart. After that the window can stay closed. Edits apply on the next switch, without a restart.
 
-- Set constants:
+## Automatic switching
 
-```bash
+Switchcraft can change the style at sunset and sunrise, or at custom times. Turn it on in Preferences → Automatic Switching. The location comes from GeoClue when you allow it, otherwise from the system time zone.
+
+On KDE Plasma it only runs your light or dark commands, so the global theme changes only if you add a Global Theme command. It also stays off while Plasma's own automatic switching is on.
+
+<details> <summary> <H4>Examples</H4> <b>(click to open)</b> </summary>
+
+Switch the legacy GTK theme to dark:
+
+```sh
+gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+```
+
+Switch the icon theme to light:
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-light'
+```
+
+Change the Dash2Dock Lite background with the style. First add two constants:
+
+```sh
 D2DL_SCHEMADIR="$HOME/.local/share/gnome-shell/extensions/dash2dock-lite@icedman.github.com/schemas"
 D2DL_SCHEMA="org.gnome.shell.extensions.dash2dock-lite"
 ```
 
-- Change legacy theme to dark:
-  
-`gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'`
+Then one command for light:
 
-- Change icon theme to light:
+```sh
+gsettings --schemadir $D2DL_SCHEMADIR set $D2DL_SCHEMA background-color '(0.063, 0.1216, 0.1882, 1.0)'
+```
 
-`gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-light'`
+And one for dark:
+
+```sh
+gsettings --schemadir $D2DL_SCHEMADIR set $D2DL_SCHEMA background-color '(0.3373, 0.4392, 0.5294, 1.0)'
+```
 
 </details>
 
-## Install
+## Installing
 
-Simply [download](https://github.com/kem-a/switchcraft/releases/latest) the latest AppImage and double click to run it.
+Switchcraft ships as an [AppImage](https://github.com/kem-a/switchcraft/releases). Download it, enable execute and run it or use [AppManager](https://github.com/kem-a/AppManager) to seemlesly integrate with your linux desktop.
 
-For seamless AppImage integration use [AppManager](https://github.com/kem-a/AppManager).
+## Development
 
-## Build
+You need Rust 1.92 or newer with `cargo`, a C compiler, `make`, `pkg-config`, `gettext`, `glib-compile-resources` and `glib-compile-schemas`. You also need GTK 4, libadwaita 1.8+ and GLib 2.66+ (with GIO) and their development files. If your distribution ships an older Rust, get a newer one from [rustup](https://rustup.rs).
 
-### Requirements
-
-- Build tools: Rust (>= 1.92) with `cargo`, a C compiler, `make`, `pkg-config`, `gettext`, `glib-compile-resources`, `glib-compile-schemas`
-- Libraries (with development headers): `gtk4`, `libadwaita-1` (>= 1.8), `glib-2.0` (>= 2.66), `gio-2.0`
-- Runtime tools: `gsettings` and `pkill` (replacing the pre-2.0 monitor script). Optional: GeoClue with location services on, for exact sunrise and sunset; Plasma's `plasma-apply-*` tools for the KDE built-ins; `kvantummanager` for the Kvantum built-in
-- AnyLinux AppImage packaging with `scripts/make-anyimage.sh`: `podman` (the build runs in an Arch Linux container)
-- Local AppImage packaging with `scripts/make-appimage.sh`: `bash` and `appimagetool` (downloaded automatically if missing)
-
-<details> <summary> <H4>Install development dependencies</H4> <b>(click to open)</b> </summary>
-
-Your distribution must provide libadwaita >= 1.8 and Rust >= 1.92. If its Rust is older, install Rust with [rustup](https://rustup.rs).
-
-- **Debian / Ubuntu:**
-
-```bash
+```sh
+# Debian, Ubuntu
 sudo apt install build-essential cargo rustc pkg-config gettext \
   libglib2.0-dev libgtk-4-dev libadwaita-1-dev
-```
 
-- **Fedora:**
-
-```bash
+# Fedora
 sudo dnf install gcc make cargo rust pkgconf-pkg-config gettext \
   glib2-devel gtk4-devel libadwaita-devel
-```
 
-- **Arch Linux / Manjaro:**
-
-```bash
+# Arch, Manjaro (base-devel brings the compiler, make and pkgconf)
 sudo pacman -S --needed base-devel rust gettext glib2 gtk4 libadwaita
 ```
 
-On Arch Linux / Manjaro, `base-devel` supplies the C compiler, `make` and `pkgconf`.
+Build and install for your user:
 
-</details>
-
-Build and install for your user
-
-```bash
+```sh
 make
 make install PREFIX=$HOME/.local
 ```
 
-Uninstall, with the same `PREFIX` as the install
+To uninstall, use the same `PREFIX`:
 
-```bash
+```sh
 make uninstall PREFIX=$HOME/.local
 ```
 
-For a system-wide install leave out `PREFIX` (it defaults to `/usr/local`) and run the install and uninstall steps with `sudo`. `make install` only copies files, so `sudo` never runs `cargo`.
+For a system-wide install, leave out `PREFIX` (it defaults to `/usr/local`) and run the install and uninstall steps with `sudo`. `make install` only copies files, so `sudo` never runs `cargo`. `make check` runs the tests.
 
-Run the tests
+At runtime Switchcraft calls `gsettings`, and `pkill` to stop the monitor script left behind by versions before 2.0. The rest is optional: GeoClue with location services on for exact sunrise and sunset times, Plasma's `plasma-apply-*` tools for the KDE built-ins, and `kvantummanager` for the Kvantum one.
 
-```bash
-make check
+### AppImage
+
+```sh
+scripts/make-anyimage.sh   # portable AppImage, long build
+scripts/make-appimage.sh   # quick AppImage from the make build
 ```
 
-Build portable AppImage versions:
+`make-anyimage.sh` builds inside an Arch Linux container, so all you need is podman. The result ends up in `build-anyimage/dist/`.
 
-```bash
-scripts/make-anyimage.sh  # anylinux version (long build)
-scripts/make-appimage.sh  # standard AppImage from the `make` build (requires FUSE)
-```
+`make-appimage.sh` packages your `make` build and uses the GTK and libadwaita installed on the host. It needs `bash` and `appimagetool`, which it downloads if missing. The AppImage it makes needs FUSE to run.
 
 ## Translations
 
-UI strings use gettext. See [po/README.md](po/README.md) for the workflow.
-`./scripts/translations.sh --pot-only` refreshes the template without touching
-existing `.po` files.
-
-## Configuration
-
-<details> <summary> Details <b>(click to open)</b> </summary>
-
-All runtime configuration lives under `~/.local/share/switchcraft/`.
-
-- **`commands.json`** - per-theme command lists. Example:
-
-```json
-{
-  "dark": [{ "command": "notify-send 'Dark mode enabled'", "enabled": true }],
-  "light": [{ "command": "notify-send 'Light mode enabled'", "enabled": true }]
-}
-```
-
-- **`constants.json`** - reusable variables referenced inside commands using `$NAME` or `${NAME}`. Values are expanded by the shell, so `$HOME` works inside them.
-
-Example:
-
-```json
-{
-  "D2DL_SCHEMADIR": "$HOME/.local/share/gnome-shell/extensions/dash2dock-lite@icedman.github.com/schemas",
-  "D2DL_SCHEMA": "org.gnome.shell.extensions.dash2dock-lite"
-}
-```
-
-Built-in commands are stored in `commands.json` as normal `gsettings` lines with two extra fields, so the dialog can reopen them:
-
-```json
-{ "command": "gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'",
-  "enabled": true, "builtin": "gtk-theme", "value": "adw-gtk3-dark" }
-```
-
-</details>
+The UI uses gettext. [po/README.md](po/README.md) explains the workflow. To refresh the template without touching the existing `.po` files, run `./scripts/translations.sh --pot-only`.
