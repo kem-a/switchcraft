@@ -19,6 +19,7 @@
   <url type="faq">https://github.com/kem-a/switchcraft/discussions/categories/q-a</url>
   <url type="donation">https://github.com/sponsors/kem-a</url>
   <url type="contribute">https://github.com/kem-a/switchcraft/graphs/contributors</url>
+  <url type="vcs-browser">https://github.com/kem-a/switchcraft</url>
   <screenshots>
     <screenshot type="default">
       <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1-Switchcraft-light.png</image>
