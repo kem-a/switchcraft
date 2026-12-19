@@ -22,20 +22,24 @@
   <url type="vcs-browser">https://github.com/kem-a/switchcraft</url>
   <screenshots>
     <screenshot type="default">
-      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1-Switchcraft-light.png</image>
-      <caption>Commands for the light and dark style</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/1_hero.png</image>
+      <caption>Make your whole desktop follow light and dark</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/2-Switchcraft-light.png</image>
-      <caption>Editing a command and testing it</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/2_gnome_adwaita.png</image>
+      <caption>Switch GNOME themes from a list</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/3-Switchcraft-dark.png</image>
-      <caption>Adding a command with a duplicate warning</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/3_kde_plasma.png</image>
+      <caption>At home on KDE Plasma</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/4-Switchcraft-dark.png</image>
-      <caption>Preferences with switching from sunset to sunrise</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/4_custom_commands.png</image>
+      <caption>Run any shell command</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/switchcraft/main/data/screenshots/5_automatic_switching.png</image>
+      <caption>Switch at sunset and sunrise</caption>
     </screenshot>
   </screenshots>
   <provides>
