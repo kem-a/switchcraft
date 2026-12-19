@@ -61,6 +61,15 @@
     <keyword>Plasma</keyword>
   </keywords>
   <releases>
+    <release version="3.1.1" date="2026-12-20">
+      <description>
+        <ul>
+          <li>Use host drivers in the AppImage by @Samueru-sama</li>
+          <li>Bundle the AppStream metadata in the AppImage</li>
+          <li>Add new screenshots, keywords and links to the AppStream metadata</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.1.0" date="2026-12-13">
       <description>
         <ul>

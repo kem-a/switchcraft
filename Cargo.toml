@@ -1,6 +1,6 @@
 [package]
 name = "switchcraft"
-version = "3.1.0"
+version = "3.1.1"
 edition = "2024"
 rust-version = "1.92"
 description = "Make the whole desktop follow the light/dark style"
